@@ -1,0 +1,98 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@pipeline().parameters.YearTables",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "489ae95e-45a1-94f1-47a4-d6ae9241d809",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "year_table": {
+                    "value": {
+                      "value": "@item()",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Notebook1",
+              "dependsOn": []
+            },
+            {
+              "type": "Wait",
+              "typeProperties": {
+                "waitTimeInSeconds": 60
+              },
+              "name": "Wait_Sync",
+              "dependsOn": [
+                {
+                  "activity": "Notebook1",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "InvokePipeline",
+              "typeProperties": {
+                "parameters": {},
+                "waitOnCompletion": true,
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "pipelineId": "024025e1-bd1e-a605-4f57-541f58d192d0",
+                "operationType": "InvokeFabricPipeline"
+              },
+              "externalReferences": {
+                "connection": "d66f6683-57c3-4d78-b040-dd723281d245"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Run_IncrementalLoad",
+              "dependsOn": [
+                {
+                  "activity": "Wait_Sync",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "name": "ForEachYear",
+        "dependsOn": []
+      }
+    ],
+    "parameters": {
+      "YearTables": {
+        "type": "array",
+        "defaultValue": [
+          "shipments_2025",
+          "shipments_2026"
+        ]
+      }
+    }
+  }
+}

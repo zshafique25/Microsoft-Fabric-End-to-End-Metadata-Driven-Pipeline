@@ -33,7 +33,8 @@
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Lookup1",
+        "name": "Lookup_LastLoadedID",
+        "description": "Lookup_LastLoadedID (last loaded shipment id in Opex_Bronze.shipments)",
         "dependsOn": []
       },
       {
@@ -42,7 +43,7 @@
           "source": {
             "type": "SqlServerSource",
             "sqlReaderQuery": {
-              "value": "SELECT * from dbo.shipments where shipment_id > '@{activity('Lookup1').output.firstRow.LastLoadedID}'",
+              "value": "SELECT * from dbo.shipments where shipment_id > '@{activity('Lookup_LastLoadedID').output.firstRow.LastLoadedID}'",
               "type": "Expression"
             },
             "partitionOption": "None",
@@ -103,10 +104,11 @@
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Copy data1",
+        "name": "Copy data",
+        "description": "Copy data from dbo.shipments which greater then lastloadedID to Opex_Bronze.shipments",
         "dependsOn": [
           {
-            "activity": "Lookup1",
+            "activity": "Lookup_LastLoadedID",
             "dependencyConditions": [
               "Succeeded"
             ]
