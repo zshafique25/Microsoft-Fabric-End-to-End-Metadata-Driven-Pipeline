@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_Shipments_Incremental"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "024025e1-bd1e-a605-4f57-541f58d192d0"
+  }
+}
