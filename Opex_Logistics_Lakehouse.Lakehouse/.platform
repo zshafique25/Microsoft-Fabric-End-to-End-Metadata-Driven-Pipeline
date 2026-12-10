@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "Opex_Logistics_Lakehouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3a66ce4e-d73a-904f-4cc1-2972bd6e979d"
+  }
+}
