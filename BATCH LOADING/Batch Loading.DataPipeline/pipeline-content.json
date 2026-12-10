@@ -30,7 +30,8 @@
           "secureInput": false,
           "secureOutput": false
         },
-        "name": "Lookup1",
+        "name": "Lookup",
+        "description": "Lookup for data batches in shipmentscontroltable",
         "dependsOn": []
       },
       {
@@ -38,7 +39,7 @@
         "typeProperties": {
           "isSequential": true,
           "items": {
-            "value": "@activity('Lookup1').output.value",
+            "value": "@activity('Lookup').output.value",
             "type": "Expression"
           },
           "activities": [
@@ -113,15 +114,16 @@
                 "secureInput": false,
                 "secureOutput": false
               },
-              "name": "Copy data1",
+              "name": "Copy data",
+              "description": "Copy data from dbo.shipments in batches to Opex_Bronze.shipments",
               "dependsOn": []
             }
           ]
         },
-        "name": "ForEach1",
+        "name": "For_Each_Batch",
         "dependsOn": [
           {
-            "activity": "Lookup1",
+            "activity": "Lookup",
             "dependencyConditions": [
               "Succeeded"
             ]
