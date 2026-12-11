@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Pipeline_for_Fuel_Charges"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b04bc023-a988-b01b-43c4-09e40f563b65"
+  }
+}

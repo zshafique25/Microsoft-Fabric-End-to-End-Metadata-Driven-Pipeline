@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Pipeline_for_dim_tables"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d6e78b8b-d1ec-8db5-4f7b-fba6b2eefd78"
+  }
+}
