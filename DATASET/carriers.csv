@@ -1,0 +1,31 @@
+carrier_id,carrier_name,carrier_tier,transport_mode,primary_region,contract_start,contract_end,contact_email,is_active,hq_city
+CAR001,FastFreight Inc,Tier-1,Road,South,2021-05-16,2025-04-02,ops@fastfreighti.com,Y,Los Angeles
+CAR002,BlueLine Carriers,Tier-1,Air,National,2020-03-02,2024-07-10,ops@bluelinecarr.com,Y,Chicago
+CAR003,Eagle Logistics,Tier-2,Air,Central,2022-07-08,2025-07-23,ops@eaglelogisti.com,Y,Chicago
+CAR004,RedStar Freight,Tier-1,Air,North,2021-07-23,2024-11-14,ops@redstarfreig.com,Y,Seattle
+CAR005,Summit Transport,Tier-1,Air,National,2020-07-17,2026-01-05,ops@summittransp.com,Y,Atlanta
+CAR006,Pacific Haulage,Tier-1,Rail,East,2022-02-14,2024-06-10,ops@pacifichaula.com,Y,Seattle
+CAR007,Apex Direct,Tier-2,Air,National,2021-04-11,2025-08-15,ops@apexdirect.com,Y,Dallas
+CAR008,Coastal Cargo,Tier-1,Air,South,2022-07-17,2026-01-17,ops@coastalcargo.com,Y,Seattle
+CAR009,Inland Express,Tier-2,Road,East,2020-12-16,2026-12-29,ops@inlandexpres.com,Y,New York
+CAR010,Continental Movers,Tier-3,Air,South,2021-03-25,2025-10-26,ops@continentalm.com,Y,Chicago
+CAR011,NorthStar Freight,Tier-2,Road,North,2022-04-01,2025-07-02,ops@northstarfre.com,N,Seattle
+CAR012,SkyBridge Logistics,Tier-2,Rail,National,2022-07-28,2024-10-19,ops@skybridgelog.com,Y,Dallas
+CAR013,Delta Carriers,Tier-2,Air,National,2022-01-11,2025-03-25,ops@deltacarrier.com,Y,New York
+CAR014,Meridian Freight,Tier-3,Air,National,2020-08-12,2024-11-09,ops@meridianfrei.com,Y,Houston
+CAR015,Alliance Haulage,Tier-1,Air,National,2022-08-16,2026-12-19,ops@alliancehaul.com,Y,Chicago
+CAR016,Vortex Transport,Tier-1,Road,North,2020-08-16,2025-08-24,ops@vortextransp.com,Y,Denver
+CAR017,Pinnacle Logistics,Tier-1,Road,West,2022-11-05,2024-08-05,ops@pinnaclelogi.com,Y,Atlanta
+CAR018,Horizon Carriers,Tier-2,Rail,North,2020-11-26,2026-12-22,ops@horizoncarri.com,Y,Seattle
+CAR019,Cascade Freight,Tier-3,Road,East,2022-01-13,2025-09-21,ops@cascadefreig.com,Y,Dallas
+CAR020,Titan Express,Tier-1,Air,East,2020-05-21,2026-12-26,ops@titanexpress.com,Y,New York
+CAR021,Velocity Freight,Tier-3,Rail,South,2022-12-16,2026-05-16,ops@velocityfrei.com,Y,Dallas
+CAR022,Keystone Haulage,Tier-2,Air,North,2022-06-16,2026-11-25,ops@keystonehaul.com,Y,Dallas
+CAR023,Crossroads Logistics,Tier-2,Air,North,2020-02-13,2025-04-16,ops@crossroadslo.com,Y,Chicago
+CAR024,RapidRoute Inc,Tier-1,Road,Central,2020-05-18,2024-03-05,ops@rapidroutein.com,Y,Los Angeles
+CAR025,Zenith Carriers,Tier-2,Road,East,2021-03-14,2024-09-27,ops@zenithcarrie.com,Y,Denver
+CAR026,Sterling Freight,Tier-2,Rail,National,2021-01-24,2024-07-12,ops@sterlingfrei.com,N,Houston
+CAR027,Cardinal Logistics,Tier-2,Air,National,2022-08-14,2024-04-20,ops@cardinallogi.com,Y,Los Angeles
+CAR028,Apex Regional,Tier-1,Air,North,2020-08-11,2025-05-24,ops@apexregional.com,Y,Denver
+CAR029,Frontier Haulage,Tier-1,Air,West,2021-07-24,2026-08-05,ops@frontierhaul.com,Y,Los Angeles
+CAR030,Crest Transport,Tier-3,Air,National,2020-01-31,2024-07-10,ops@cresttranspo.com,Y,Dallas
