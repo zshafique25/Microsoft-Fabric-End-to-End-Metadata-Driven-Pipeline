@@ -1,0 +1,11 @@
+period_month,fuel_surcharge_pct,diesel_price_usd,effective_from,effective_to,applied_to_modes,rate_source,uploaded_by,upload_timestamp,notes
+2026-01,0.1964,4.1824,2026-01-01,2026-01-31,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-01-02 09:00:00,Q1 review
+2026-02,0.2009,4.3111,2026-02-01,2026-02-28,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-02-02 09:00:00,Market adjustment
+2026-03,0.1941,4.1175,2026-03-01,2026-03-31,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-03-02 09:00:00,Market adjustment
+2026-04,0.1954,4.1541,2026-04-01,2026-04-30,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-04-02 09:00:00,Q2 review
+2026-05,0.1942,4.1196,2026-05-01,2026-05-31,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-05-02 09:00:00,
+2026-06,0.1925,4.0716,2026-06-01,2026-06-30,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-06-02 09:00:00,
+2026-07,0.1942,4.1207,2026-07-01,2026-07-31,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-07-02 09:00:00,Q3 review
+2026-08,0.2006,4.3031,2026-08-01,2026-08-31,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-08-02 09:00:00,Market adjustment
+2026-09,0.2005,4.3006,2026-09-01,2026-09-30,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-09-02 09:00:00,
+2026-10,0.1964,4.1840,2026-10-01,2026-10-31,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,2026-10-02 09:00:00,Q4 review

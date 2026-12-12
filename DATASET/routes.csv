@@ -1,0 +1,51 @@
+route_id,origin_city,destination_city,origin_state,destination_state,distance_miles,estimated_transit_days,lane_type,region,is_active
+RTE0001,New York,Charlotte,CO,TN,2139,4,Cross-Dock,East,Y
+RTE0002,Chicago,Charlotte,CO,NV,1236,2,Cross-Dock,North,Y
+RTE0003,Denver,Portland,GA,TN,927,1,Long Haul,North,Y
+RTE0004,Chicago,San Diego,IL,MO,384,1,Cross-Dock,North,Y
+RTE0005,Miami,Portland,FL,MI,382,1,Regional,East,Y
+RTE0006,Dallas,Charlotte,AZ,TN,641,1,Direct,North,N
+RTE0007,Los Angeles,Charlotte,AZ,FL,2540,5,Last Mile,Central,Y
+RTE0008,Seattle,Memphis,TX,OR,1237,2,Last Mile,South,Y
+RTE0009,Los Angeles,Boston,AZ,MO,2027,4,Long Haul,East,Y
+RTE0010,Miami,Las Vegas,WA,MI,692,1,Regional,Central,Y
+RTE0011,Denver,Tampa,AZ,FL,1389,2,Long Haul,North,Y
+RTE0012,Los Angeles,Portland,CA,MI,1233,2,Direct,West,Y
+RTE0013,Phoenix,Memphis,TX,NV,1554,3,Direct,South,Y
+RTE0014,Chicago,Detroit,TX,NV,2748,5,Long Haul,East,Y
+RTE0015,New York,Las Vegas,CO,FL,811,1,Cross-Dock,North,N
+RTE0016,Los Angeles,Portland,IL,CA,2384,4,Direct,North,Y
+RTE0017,New York,Boston,WA,MA,1412,2,Last Mile,West,Y
+RTE0018,Los Angeles,San Diego,TX,MO,2443,4,Regional,West,Y
+RTE0019,New York,Charlotte,NY,CA,251,1,Cross-Dock,West,Y
+RTE0020,Los Angeles,Charlotte,CO,TN,308,1,Regional,South,Y
+RTE0021,Dallas,Memphis,TX,NC,246,1,Last Mile,Central,Y
+RTE0022,Atlanta,San Diego,FL,NC,2777,5,Direct,Central,Y
+RTE0023,Los Angeles,Las Vegas,AZ,NV,881,1,Long Haul,East,Y
+RTE0024,Seattle,San Diego,AZ,FL,1937,3,Long Haul,South,Y
+RTE0025,Dallas,Las Vegas,TX,MA,331,1,Direct,North,Y
+RTE0026,Dallas,San Diego,CA,CA,1916,3,Direct,Central,Y
+RTE0027,Los Angeles,Las Vegas,GA,NC,2227,4,Last Mile,South,Y
+RTE0028,Miami,Portland,TX,NC,935,1,Regional,North,Y
+RTE0029,Houston,Tampa,GA,NV,151,1,Regional,South,Y
+RTE0030,Phoenix,San Diego,CO,MN,2054,4,Regional,North,Y
+RTE0031,New York,Detroit,FL,MO,1312,2,Last Mile,East,Y
+RTE0032,Dallas,Las Vegas,TX,OR,1070,2,Long Haul,East,Y
+RTE0033,Denver,Kansas City,CO,NC,448,1,Direct,West,Y
+RTE0034,Houston,Minneapolis,TX,OR,1786,3,Long Haul,East,Y
+RTE0035,Dallas,Portland,CO,MA,2271,4,Direct,West,Y
+RTE0036,Los Angeles,Minneapolis,CO,FL,696,1,Direct,North,Y
+RTE0037,Denver,Kansas City,TX,FL,2217,4,Cross-Dock,West,Y
+RTE0038,Denver,Minneapolis,TX,NV,1211,2,Direct,South,Y
+RTE0039,Atlanta,Minneapolis,GA,TN,467,1,Last Mile,Central,Y
+RTE0040,Miami,Detroit,NY,TN,716,1,Cross-Dock,West,Y
+RTE0041,Los Angeles,Charlotte,WA,FL,1819,3,Cross-Dock,South,Y
+RTE0042,Houston,Charlotte,IL,MO,2542,5,Cross-Dock,South,N
+RTE0043,Seattle,Las Vegas,TX,FL,1747,3,Direct,North,Y
+RTE0044,Denver,Memphis,TX,MN,1267,2,Long Haul,South,Y
+RTE0045,Houston,Portland,NY,MO,2064,4,Direct,East,Y
+RTE0046,Phoenix,Kansas City,CA,NC,261,1,Regional,South,Y
+RTE0047,Atlanta,Charlotte,TX,MN,1490,2,Last Mile,Central,Y
+RTE0048,Houston,Las Vegas,GA,MI,1876,3,Cross-Dock,East,Y
+RTE0049,Chicago,San Diego,CA,MA,1068,2,Long Haul,West,Y
+RTE0050,Chicago,Kansas City,TX,OR,774,1,Cross-Dock,East,Y

@@ -1,0 +1,16 @@
+period_month,fuel_surcharge_pct,diesel_price_usd,effective_from,effective_to,applied_to_modes,rate_source,uploaded_by,upload_timestamp,notes
+2025-01,0.1936,4.1037,01-01-2025,31-01-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-01-2025 09:00,Q1 review
+2025-02,0.1869,3.9121,01-02-2025,28-02-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-02-2025 09:00,Market adjustment
+2025-03,0.1939,4.1125,01-03-2025,31-03-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-03-2025 09:00,Market adjustment
+2025-04,0.1951,4.1462,01-04-2025,30-04-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-04-2025 09:00,Q2 review
+2025-05,0.1989,4.2546,01-05-2025,31-05-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-05-2025 09:00,
+2025-06,0.1965,4.1865,01-06-2025,30-06-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-06-2025 09:00,
+2025-07,0.1976,4.2167,01-07-2025,31-07-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-07-2025 09:00,Q3 review
+2025-08,0.1981,4.2302,01-08-2025,31-08-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-08-2025 09:00,
+2025-09,0.2014,4.3261,01-09-2025,30-09-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-09-2025 09:00,
+2025-10,0.1964,4.1835,01-10-2025,31-10-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-10-2025 09:00,Q4 review
+2025-11,0.1927,4.0775,01-11-2025,30-11-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-11-2025 09:00,
+2025-12,0.1913,4.0365,01-12-2025,31-12-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,02-12-2025 09:00,
+2025-10,0.1964,4.1835,01-10-2025,31-10-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,03-10-2025 09:00,Q4 review
+2025-11,0.1927,4.0775,01-11-2025,30-11-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,04-10-2025 09:00,
+2025-12,0.1913,4.0365,01-12-2025,31-12-2025,"Road,Rail",US_DOE_EIA,finance.analyst@opex.com,05-10-2025 09:00,

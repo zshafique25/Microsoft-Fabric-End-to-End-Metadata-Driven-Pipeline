@@ -1,0 +1,201 @@
+customer_id,customer_name,contact_name,contact_email,contact_phone,city,state,sector,account_tier,credit_limit,join_date,is_active
+CUST0001,Star Group,Jessica Williams,logistics@stargroup.com,+1-820-721-2876,Houston,CA,Food & Beverage,Gold,1000000,2018-02-22,Y
+CUST0002,Allied Partners,David Brown,logistics@alliedpartne.com,+1-277-706-4978,Phoenix,NY,Food & Beverage,Gold,1000000,2022-05-22,N
+CUST0003,Prime Solutions,Sarah Garcia,logistics@primesolutio.com,+1-212-969-7882,Denver,CO,Manufacturing,Platinum,250000,2021-07-25,Y
+CUST0004,United LLC,David Williams,logistics@unitedllc.com,+1-951-634-5425,Miami,MA,Chemicals,Platinum,500000,2020-06-11,Y
+CUST0005,Omega Solutions,Emily Johnson,logistics@omegasolutio.com,+1-485-561-4995,Phoenix,CO,FMCG,Platinum,250000,2018-02-28,Y
+CUST0006,Gamma Enterprises,Emily Garcia,logistics@gammaenterpr.com,+1-464-448-5581,Atlanta,MA,Food & Beverage,Gold,1000000,2019-01-27,Y
+CUST0007,Prime Enterprises,Emily Davis,logistics@primeenterpr.com,+1-861-828-9041,Charlotte,CO,Retail,Gold,250000,2019-03-30,Y
+CUST0008,Omega Holdings,Jessica Davis,logistics@omegaholding.com,+1-766-643-6632,Houston,FL,Chemicals,Bronze,250000,2021-12-10,Y
+CUST0009,Omega Ltd,Sarah Brown,logistics@omegaltd.com,+1-523-222-9779,Dallas,CA,Automotive,Silver,500000,2019-07-21,Y
+CUST0010,National Group,Sarah Brown,logistics@nationalgrou.com,+1-503-332-6912,Denver,CA,Food & Beverage,Gold,1000000,2018-09-17,Y
+CUST0011,Global Group,Michael Davis,logistics@globalgroup.com,+1-305-993-1200,Chicago,MA,Food & Beverage,Platinum,500000,2020-06-21,Y
+CUST0012,Omega Enterprises,Sarah Johnson,logistics@omegaenterpr.com,+1-610-603-2213,Chicago,MA,Retail,Silver,100000,2022-07-20,Y
+CUST0013,Beta Ltd,Sarah Miller,logistics@betaltd.com,+1-820-710-4697,Dallas,AZ,Construction,Platinum,500000,2019-09-01,Y
+CUST0014,Omega Holdings,James Johnson,logistics@omegaholding.com,+1-981-312-4457,Seattle,GA,Manufacturing,Silver,100000,2018-12-22,Y
+CUST0015,Alpha Partners,Linda Davis,logistics@alphapartner.com,+1-498-133-4792,Los Angeles,GA,Food & Beverage,Platinum,50000,2021-11-08,Y
+CUST0016,Allied Holdings,Emily Miller,logistics@alliedholdin.com,+1-317-657-4683,Dallas,CA,Food & Beverage,Silver,50000,2018-05-03,Y
+CUST0017,National Holdings,Robert Davis,logistics@nationalhold.com,+1-327-579-5982,Dallas,FL,Food & Beverage,Platinum,500000,2018-06-14,Y
+CUST0018,United Solutions,Robert Smith,logistics@unitedsoluti.com,+1-293-334-1339,Seattle,GA,FMCG,Gold,100000,2020-08-21,Y
+CUST0019,Omega LLC,David Davis,logistics@omegallc.com,+1-293-581-6700,Miami,FL,Electronics,Bronze,50000,2022-10-23,Y
+CUST0020,United Enterprises,Robert Miller,logistics@unitedenterp.com,+1-978-663-1601,Seattle,CO,Manufacturing,Bronze,250000,2019-10-25,Y
+CUST0021,Global Corp,Linda Miller,logistics@globalcorp.com,+1-255-292-9494,Seattle,WA,FMCG,Platinum,500000,2022-04-06,N
+CUST0022,Global LLC,Robert Davis,logistics@globalllc.com,+1-915-596-2989,Dallas,IL,FMCG,Silver,100000,2019-09-29,Y
+CUST0023,Prime Inc,Emily Johnson,logistics@primeinc.com,+1-672-220-3522,Denver,CO,Food & Beverage,Bronze,500000,2022-09-06,Y
+CUST0024,Delta Enterprises,Michael Miller,logistics@deltaenterpr.com,+1-395-713-9327,Miami,CA,Manufacturing,Bronze,500000,2019-11-28,Y
+CUST0025,Omega Corp,Robert Jones,logistics@omegacorp.com,+1-801-693-9022,Denver,CA,Pharma,Platinum,250000,2019-11-12,Y
+CUST0026,Prime Enterprises,Jessica Brown,logistics@primeenterpr.com,+1-914-344-7274,Denver,TX,Construction,Gold,250000,2022-03-06,Y
+CUST0027,Prime LLC,Linda Smith,logistics@primellc.com,+1-329-614-6439,Seattle,NY,Pharma,Gold,1000000,2020-07-24,N
+CUST0028,Prime LLC,Sarah Davis,logistics@primellc.com,+1-471-446-7512,Los Angeles,NY,Electronics,Platinum,250000,2021-07-07,Y
+CUST0029,Global Corp,Sarah Brown,logistics@globalcorp.com,+1-846-800-5708,Miami,TX,Manufacturing,Platinum,50000,2022-04-07,Y
+CUST0030,Star LLC,Robert Smith,logistics@starllc.com,+1-247-432-1919,New York,GA,Electronics,Bronze,500000,2018-10-26,Y
+CUST0031,National LLC,Michael Williams,logistics@nationalllc.com,+1-280-724-7267,Seattle,MA,Automotive,Platinum,1000000,2018-10-21,Y
+CUST0032,Omega Enterprises,Robert Smith,logistics@omegaenterpr.com,+1-676-394-9955,Boston,CA,Manufacturing,Platinum,250000,2021-04-18,Y
+CUST0033,United Group,Linda Jones,logistics@unitedgroup.com,+1-403-493-8916,Seattle,NY,Automotive,Platinum,1000000,2020-01-06,Y
+CUST0034,Omega Corp,David Jones,logistics@omegacorp.com,+1-208-679-1803,Charlotte,MA,Pharma,Bronze,100000,2021-05-28,Y
+CUST0035,Allied Ltd,Robert Williams,logistics@alliedltd.com,+1-843-199-1645,Houston,GA,Pharma,Gold,1000000,2020-01-18,Y
+CUST0036,Omega Solutions,David Williams,logistics@omegasolutio.com,+1-405-235-9837,New York,WA,Chemicals,Bronze,100000,2019-06-11,Y
+CUST0037,Omega Solutions,Sarah Davis,logistics@omegasolutio.com,+1-277-244-4696,Miami,FL,Chemicals,Bronze,50000,2022-06-08,Y
+CUST0038,Global Inc,Linda Garcia,logistics@globalinc.com,+1-888-866-5295,Dallas,MA,Construction,Bronze,50000,2021-10-14,Y
+CUST0039,National Industries,Jessica Brown,logistics@nationalindu.com,+1-863-164-8606,Chicago,GA,Construction,Gold,100000,2018-04-03,Y
+CUST0040,Star Inc,Sarah Brown,logistics@starinc.com,+1-750-238-7367,Dallas,CO,Electronics,Platinum,1000000,2022-03-01,Y
+CUST0041,Allied Inc,Linda Miller,logistics@alliedinc.com,+1-486-133-7070,Seattle,TX,Pharma,Platinum,100000,2022-10-18,Y
+CUST0042,Sigma Industries,Jessica Smith,logistics@sigmaindustr.com,+1-607-382-4109,Boston,NY,Pharma,Gold,100000,2021-08-07,Y
+CUST0043,Alpha Solutions,Emily Williams,logistics@alphasolutio.com,+1-778-310-2124,Chicago,AZ,Automotive,Silver,100000,2019-11-04,Y
+CUST0044,Alpha Group,Michael Williams,logistics@alphagroup.com,+1-753-356-3858,Phoenix,NY,Retail,Silver,50000,2020-01-04,Y
+CUST0045,National Solutions,James Williams,logistics@nationalsolu.com,+1-471-153-3076,Houston,FL,Chemicals,Gold,50000,2020-09-02,Y
+CUST0046,Global Holdings,Sarah Davis,logistics@globalholdin.com,+1-715-326-1710,Atlanta,AZ,Food & Beverage,Platinum,50000,2018-05-05,Y
+CUST0047,Prime Inc,Linda Davis,logistics@primeinc.com,+1-275-182-6277,Seattle,MA,Healthcare,Gold,100000,2019-07-18,Y
+CUST0048,Global Solutions,David Jones,logistics@globalsoluti.com,+1-664-617-8048,Phoenix,NY,Manufacturing,Silver,500000,2020-07-13,Y
+CUST0049,Sigma Enterprises,David Miller,logistics@sigmaenterpr.com,+1-947-197-6120,Seattle,FL,Electronics,Bronze,250000,2018-11-09,Y
+CUST0050,Beta Inc,Sarah Johnson,logistics@betainc.com,+1-642-198-7105,Miami,CA,Chemicals,Gold,1000000,2021-02-24,Y
+CUST0051,Beta Partners,Jessica Miller,logistics@betapartners.com,+1-938-152-5712,Boston,MA,Food & Beverage,Bronze,50000,2021-03-29,Y
+CUST0052,Allied Enterprises,Emily Johnson,logistics@alliedenterp.com,+1-558-965-7022,Los Angeles,NY,Food & Beverage,Silver,500000,2022-09-27,Y
+CUST0053,National Industries,James Jones,logistics@nationalindu.com,+1-229-284-5477,Phoenix,GA,Electronics,Bronze,50000,2019-01-07,Y
+CUST0054,Allied Partners,Sarah Williams,logistics@alliedpartne.com,+1-958-748-1502,Phoenix,NY,Chemicals,Silver,500000,2020-05-09,Y
+CUST0055,Sigma Group,Jessica Johnson,logistics@sigmagroup.com,+1-253-259-3579,Los Angeles,MA,Retail,Gold,250000,2020-06-26,Y
+CUST0056,National Enterprises,David Jones,logistics@nationalente.com,+1-420-873-9394,Miami,NY,Electronics,Platinum,50000,2019-08-04,Y
+CUST0057,Star Industries,Robert Smith,logistics@starindustri.com,+1-425-504-1897,Phoenix,IL,Automotive,Bronze,100000,2022-04-21,Y
+CUST0058,Omega Solutions,Sarah Smith,logistics@omegasolutio.com,+1-709-864-8055,Dallas,CA,Healthcare,Platinum,1000000,2021-12-12,Y
+CUST0059,Allied Solutions,Sarah Miller,logistics@alliedsoluti.com,+1-959-143-8147,Denver,IL,Pharma,Gold,250000,2021-03-25,Y
+CUST0060,United Partners,Robert Johnson,logistics@unitedpartne.com,+1-614-121-6321,Seattle,CA,FMCG,Platinum,250000,2018-06-30,Y
+CUST0061,Delta Partners,David Johnson,logistics@deltapartner.com,+1-605-991-6083,New York,WA,Automotive,Bronze,100000,2018-06-06,Y
+CUST0062,Global Industries,Emily Garcia,logistics@globalindust.com,+1-559-844-3419,New York,TX,Manufacturing,Silver,250000,2019-02-09,Y
+CUST0063,Allied Inc,Michael Davis,logistics@alliedinc.com,+1-675-872-8354,Los Angeles,MA,FMCG,Bronze,250000,2018-11-06,Y
+CUST0064,Star Group,Robert Smith,logistics@stargroup.com,+1-560-619-2215,Miami,GA,Pharma,Platinum,50000,2018-04-27,Y
+CUST0065,Beta Inc,David Davis,logistics@betainc.com,+1-794-667-1672,Dallas,CO,FMCG,Silver,250000,2021-05-24,Y
+CUST0066,Alpha Enterprises,Sarah Garcia,logistics@alphaenterpr.com,+1-931-186-9266,Los Angeles,CA,Retail,Silver,500000,2020-06-18,Y
+CUST0067,Gamma Solutions,Jessica Jones,logistics@gammasolutio.com,+1-596-518-6543,Phoenix,MA,Retail,Bronze,50000,2019-11-07,Y
+CUST0068,Prime Group,Robert Williams,logistics@primegroup.com,+1-541-183-3317,Boston,WA,Food & Beverage,Platinum,100000,2021-05-03,Y
+CUST0069,Omega Industries,David Garcia,logistics@omegaindustr.com,+1-330-786-9624,New York,NY,Construction,Bronze,50000,2020-01-13,Y
+CUST0070,Sigma Enterprises,Emily Brown,logistics@sigmaenterpr.com,+1-340-258-2264,Houston,GA,Manufacturing,Gold,250000,2022-11-30,Y
+CUST0071,National Partners,Michael Williams,logistics@nationalpart.com,+1-385-951-3712,Los Angeles,CO,Retail,Platinum,250000,2021-10-17,Y
+CUST0072,National Group,Linda Brown,logistics@nationalgrou.com,+1-746-344-6070,Miami,CO,Automotive,Bronze,1000000,2020-06-21,Y
+CUST0073,Prime Industries,David Williams,logistics@primeindustr.com,+1-404-920-3267,Dallas,GA,Retail,Platinum,250000,2021-02-09,Y
+CUST0074,Global Inc,Robert Johnson,logistics@globalinc.com,+1-981-264-5469,Charlotte,CO,Chemicals,Silver,500000,2018-07-07,Y
+CUST0075,Star Solutions,James Miller,logistics@starsolution.com,+1-254-505-9224,Houston,WA,Automotive,Platinum,50000,2020-02-07,Y
+CUST0076,Beta Solutions,Michael Williams,logistics@betasolution.com,+1-239-393-8740,Atlanta,CA,Pharma,Platinum,1000000,2018-01-11,Y
+CUST0077,Omega Ltd,Michael Miller,logistics@omegaltd.com,+1-313-894-5720,Chicago,TX,Food & Beverage,Gold,50000,2019-05-04,Y
+CUST0078,Star Inc,Sarah Davis,logistics@starinc.com,+1-811-648-1269,Phoenix,AZ,FMCG,Silver,100000,2019-08-20,Y
+CUST0079,Sigma Ltd,David Williams,logistics@sigmaltd.com,+1-880-784-2402,Phoenix,AZ,Electronics,Gold,1000000,2021-01-19,Y
+CUST0080,Global Corp,David Davis,logistics@globalcorp.com,+1-244-750-7338,Denver,WA,Food & Beverage,Gold,250000,2022-06-03,N
+CUST0081,United Inc,Jessica Williams,logistics@unitedinc.com,+1-245-460-9945,Houston,WA,Healthcare,Platinum,500000,2021-07-17,Y
+CUST0082,Beta Enterprises,James Jones,logistics@betaenterpri.com,+1-406-144-4268,Los Angeles,IL,Electronics,Bronze,1000000,2020-03-26,Y
+CUST0083,Star Group,James Brown,logistics@stargroup.com,+1-492-465-1783,Denver,WA,Food & Beverage,Gold,250000,2020-06-13,Y
+CUST0084,Star Partners,Jessica Williams,logistics@starpartners.com,+1-708-808-9151,Charlotte,WA,Chemicals,Bronze,50000,2022-01-29,Y
+CUST0085,National LLC,Robert Garcia,logistics@nationalllc.com,+1-305-181-6372,Seattle,GA,Food & Beverage,Platinum,1000000,2022-01-09,Y
+CUST0086,Star Solutions,Linda Smith,logistics@starsolution.com,+1-944-990-6776,Charlotte,MA,Construction,Bronze,50000,2018-06-03,Y
+CUST0087,Sigma Industries,Michael Smith,logistics@sigmaindustr.com,+1-346-969-8179,Seattle,IL,Healthcare,Gold,100000,2022-05-14,Y
+CUST0088,Prime Holdings,James Williams,logistics@primeholding.com,+1-895-560-7077,Atlanta,WA,Pharma,Gold,1000000,2018-10-09,Y
+CUST0089,Sigma Group,Emily Johnson,logistics@sigmagroup.com,+1-226-853-4048,Seattle,CO,Chemicals,Platinum,1000000,2018-08-30,Y
+CUST0090,United Enterprises,Emily Jones,logistics@unitedenterp.com,+1-910-602-4279,Dallas,NY,Healthcare,Gold,500000,2018-12-20,Y
+CUST0091,Beta Solutions,Jessica Johnson,logistics@betasolution.com,+1-763-655-5757,Miami,GA,Healthcare,Silver,250000,2020-11-07,Y
+CUST0092,Gamma Ltd,Linda Smith,logistics@gammaltd.com,+1-569-667-7044,Houston,CO,Chemicals,Silver,1000000,2022-12-16,Y
+CUST0093,Prime Enterprises,David Miller,logistics@primeenterpr.com,+1-788-175-3053,Dallas,WA,Manufacturing,Platinum,500000,2021-10-24,Y
+CUST0094,Global Holdings,Michael Williams,logistics@globalholdin.com,+1-643-614-1907,Los Angeles,NY,Chemicals,Silver,250000,2018-12-04,Y
+CUST0095,Delta Solutions,Robert Johnson,logistics@deltasolutio.com,+1-456-301-5496,Charlotte,CA,Food & Beverage,Gold,1000000,2021-08-05,Y
+CUST0096,Gamma LLC,Jessica Smith,logistics@gammallc.com,+1-229-183-1744,Phoenix,MA,Food & Beverage,Silver,1000000,2020-05-03,Y
+CUST0097,Star Industries,Robert Jones,logistics@starindustri.com,+1-694-350-7653,Chicago,GA,Pharma,Gold,50000,2018-11-20,Y
+CUST0098,Star Ltd,Jessica Williams,logistics@starltd.com,+1-520-982-6231,Miami,WA,Construction,Silver,250000,2020-11-20,Y
+CUST0099,Delta Enterprises,Sarah Jones,logistics@deltaenterpr.com,+1-660-353-3308,Atlanta,NY,Retail,Bronze,500000,2022-11-05,Y
+CUST0100,Gamma Solutions,Jessica Brown,logistics@gammasolutio.com,+1-981-263-9163,Houston,AZ,Pharma,Platinum,250000,2020-10-15,N
+CUST0101,Global Enterprises,Emily Brown,logistics@globalenterp.com,+1-797-461-1797,Seattle,IL,Food & Beverage,Platinum,1000000,2022-12-13,Y
+CUST0102,Star Group,James Johnson,logistics@stargroup.com,+1-641-237-5333,Boston,WA,Construction,Bronze,50000,2020-03-31,N
+CUST0103,Delta Solutions,Robert Johnson,logistics@deltasolutio.com,+1-595-616-8378,Denver,AZ,Food & Beverage,Gold,100000,2018-07-18,Y
+CUST0104,Global Solutions,Michael Brown,logistics@globalsoluti.com,+1-816-621-7576,Atlanta,AZ,Retail,Gold,50000,2018-10-08,Y
+CUST0105,Global Enterprises,Michael Williams,logistics@globalenterp.com,+1-535-727-6218,Miami,CA,Construction,Bronze,1000000,2019-11-20,Y
+CUST0106,Global Enterprises,Robert Davis,logistics@globalenterp.com,+1-217-477-6427,Denver,NY,Construction,Bronze,50000,2021-05-07,Y
+CUST0107,National Holdings,Emily Smith,logistics@nationalhold.com,+1-797-591-3793,Boston,AZ,FMCG,Platinum,100000,2022-08-10,Y
+CUST0108,National Inc,Emily Smith,logistics@nationalinc.com,+1-651-421-7861,Chicago,CA,Construction,Silver,500000,2020-10-24,Y
+CUST0109,United Corp,Michael Brown,logistics@unitedcorp.com,+1-774-432-8837,Miami,AZ,Construction,Bronze,100000,2020-07-30,Y
+CUST0110,Global Solutions,Robert Davis,logistics@globalsoluti.com,+1-396-352-5571,Atlanta,AZ,Food & Beverage,Silver,250000,2022-04-29,Y
+CUST0111,United Enterprises,Jessica Davis,logistics@unitedenterp.com,+1-557-673-5480,Houston,GA,Manufacturing,Platinum,500000,2022-08-04,Y
+CUST0112,Omega Corp,Robert Johnson,logistics@omegacorp.com,+1-554-552-5201,Los Angeles,CO,Automotive,Silver,1000000,2019-07-10,Y
+CUST0113,Omega LLC,Sarah Brown,logistics@omegallc.com,+1-448-151-9700,Charlotte,TX,Automotive,Gold,50000,2020-04-26,Y
+CUST0114,Beta LLC,James Williams,logistics@betallc.com,+1-616-768-8793,Miami,CO,Automotive,Bronze,250000,2019-08-08,Y
+CUST0115,Allied Holdings,Emily Smith,logistics@alliedholdin.com,+1-379-527-3880,New York,IL,Construction,Platinum,100000,2022-03-14,Y
+CUST0116,Alpha Corp,Robert Johnson,logistics@alphacorp.com,+1-543-391-8444,Dallas,AZ,Chemicals,Platinum,100000,2022-10-09,Y
+CUST0117,Delta Inc,Jessica Williams,logistics@deltainc.com,+1-948-569-5215,Dallas,CA,Retail,Bronze,250000,2021-03-08,Y
+CUST0118,Gamma Holdings,David Miller,logistics@gammaholding.com,+1-727-435-2421,Houston,FL,Manufacturing,Silver,100000,2020-09-04,Y
+CUST0119,Alpha Group,David Brown,logistics@alphagroup.com,+1-657-871-5374,Houston,WA,Food & Beverage,Gold,250000,2021-08-31,Y
+CUST0120,Alpha Inc,Linda Jones,logistics@alphainc.com,+1-363-515-9233,Houston,GA,Manufacturing,Bronze,250000,2021-06-12,Y
+CUST0121,Star LLC,Linda Garcia,logistics@starllc.com,+1-625-818-9998,Los Angeles,CO,Chemicals,Silver,100000,2021-10-25,Y
+CUST0122,Global Enterprises,Jessica Johnson,logistics@globalenterp.com,+1-777-214-2011,New York,AZ,Chemicals,Silver,1000000,2021-01-04,Y
+CUST0123,Global Enterprises,Sarah Brown,logistics@globalenterp.com,+1-934-697-9008,Atlanta,NY,Chemicals,Platinum,50000,2020-07-17,Y
+CUST0124,Star Holdings,James Davis,logistics@starholdings.com,+1-888-926-6049,Seattle,IL,Construction,Bronze,50000,2022-03-08,Y
+CUST0125,Alpha Partners,Jessica Johnson,logistics@alphapartner.com,+1-754-161-2130,New York,CO,Retail,Bronze,500000,2019-01-04,Y
+CUST0126,United Partners,Jessica Miller,logistics@unitedpartne.com,+1-659-990-7184,Boston,FL,Manufacturing,Silver,250000,2018-08-31,Y
+CUST0127,Prime Industries,Michael Brown,logistics@primeindustr.com,+1-203-874-1372,Denver,GA,Pharma,Platinum,1000000,2020-02-16,Y
+CUST0128,Star Solutions,Michael Jones,logistics@starsolution.com,+1-393-996-2848,Houston,IL,Construction,Gold,100000,2019-02-27,N
+CUST0129,Alpha Enterprises,James Brown,logistics@alphaenterpr.com,+1-958-145-7590,Phoenix,CO,Automotive,Silver,50000,2018-10-14,Y
+CUST0130,Delta Holdings,Jessica Garcia,logistics@deltaholding.com,+1-442-409-3347,Dallas,AZ,Automotive,Platinum,250000,2019-07-18,N
+CUST0131,United LLC,David Davis,logistics@unitedllc.com,+1-248-452-7244,Phoenix,AZ,Electronics,Platinum,500000,2018-11-02,Y
+CUST0132,Global Enterprises,Emily Brown,logistics@globalenterp.com,+1-507-978-3365,Los Angeles,CO,Retail,Platinum,500000,2021-02-15,Y
+CUST0133,Delta Group,Emily Garcia,logistics@deltagroup.com,+1-862-180-8369,Seattle,WA,Manufacturing,Silver,50000,2019-07-04,Y
+CUST0134,National Corp,Sarah Brown,logistics@nationalcorp.com,+1-979-701-4555,Phoenix,CO,Automotive,Bronze,250000,2018-02-01,Y
+CUST0135,United Inc,Linda Brown,logistics@unitedinc.com,+1-912-718-4350,Houston,FL,Automotive,Bronze,250000,2020-02-19,Y
+CUST0136,Sigma Group,Robert Garcia,logistics@sigmagroup.com,+1-725-609-8635,Boston,NY,Pharma,Bronze,100000,2020-01-30,Y
+CUST0137,National Ltd,Michael Smith,logistics@nationalltd.com,+1-467-666-7841,Chicago,GA,Healthcare,Silver,250000,2019-04-17,Y
+CUST0138,Star Industries,Jessica Jones,logistics@starindustri.com,+1-981-941-9005,Houston,CO,Pharma,Silver,250000,2018-12-13,Y
+CUST0139,Star LLC,James Smith,logistics@starllc.com,+1-276-937-1794,Denver,IL,Construction,Silver,100000,2018-05-20,Y
+CUST0140,Delta Industries,Linda Garcia,logistics@deltaindustr.com,+1-261-732-8916,Chicago,CO,Retail,Gold,1000000,2021-02-03,Y
+CUST0141,Global Group,Robert Smith,logistics@globalgroup.com,+1-714-932-8054,Chicago,CA,Manufacturing,Gold,1000000,2018-11-01,Y
+CUST0142,Global Group,Jessica Jones,logistics@globalgroup.com,+1-606-180-7112,Phoenix,FL,Pharma,Silver,100000,2019-09-07,Y
+CUST0143,Allied Corp,Sarah Miller,logistics@alliedcorp.com,+1-588-486-8798,New York,IL,Retail,Silver,50000,2020-10-20,Y
+CUST0144,Sigma Holdings,Sarah Smith,logistics@sigmaholding.com,+1-435-316-8790,Boston,GA,Retail,Gold,250000,2021-01-17,Y
+CUST0145,Gamma Solutions,James Brown,logistics@gammasolutio.com,+1-801-247-7525,Chicago,NY,Food & Beverage,Silver,1000000,2019-05-08,Y
+CUST0146,Allied Industries,Jessica Miller,logistics@alliedindust.com,+1-973-857-3292,Seattle,NY,Chemicals,Bronze,50000,2018-07-20,Y
+CUST0147,Sigma Holdings,David Garcia,logistics@sigmaholding.com,+1-230-749-5478,New York,CO,Pharma,Silver,250000,2021-02-06,Y
+CUST0148,Gamma Holdings,David Johnson,logistics@gammaholding.com,+1-990-733-5839,Seattle,TX,Manufacturing,Gold,250000,2018-11-12,Y
+CUST0149,Gamma Partners,Jessica Garcia,logistics@gammapartner.com,+1-309-193-1085,Boston,GA,Pharma,Bronze,250000,2018-07-29,Y
+CUST0150,Prime Enterprises,David Johnson,logistics@primeenterpr.com,+1-226-191-6798,Los Angeles,AZ,Manufacturing,Bronze,500000,2018-01-26,Y
+CUST0151,Beta Industries,Emily Williams,logistics@betaindustri.com,+1-901-489-3777,Seattle,CA,Food & Beverage,Bronze,250000,2020-10-06,Y
+CUST0152,Prime Group,David Jones,logistics@primegroup.com,+1-695-901-2260,Los Angeles,WA,Food & Beverage,Silver,500000,2021-05-01,Y
+CUST0153,Beta LLC,Robert Smith,logistics@betallc.com,+1-605-440-7224,Miami,WA,Pharma,Bronze,500000,2022-07-29,Y
+CUST0154,National LLC,Robert Garcia,logistics@nationalllc.com,+1-817-811-4290,Boston,CO,Electronics,Silver,500000,2019-10-16,Y
+CUST0155,Allied Enterprises,Emily Garcia,logistics@alliedenterp.com,+1-585-387-7437,Charlotte,WA,Manufacturing,Silver,1000000,2021-01-22,Y
+CUST0156,Alpha Enterprises,Emily Davis,logistics@alphaenterpr.com,+1-498-951-2133,Denver,FL,Pharma,Silver,250000,2019-05-11,Y
+CUST0157,United Partners,David Johnson,logistics@unitedpartne.com,+1-659-712-8851,Los Angeles,MA,Construction,Platinum,1000000,2018-03-17,Y
+CUST0158,United Industries,Sarah Johnson,logistics@unitedindust.com,+1-987-354-6816,Atlanta,CA,FMCG,Gold,1000000,2021-08-14,Y
+CUST0159,Sigma Partners,Sarah Smith,logistics@sigmapartner.com,+1-300-364-4637,Seattle,AZ,Chemicals,Silver,500000,2020-02-06,Y
+CUST0160,National Industries,Michael Garcia,logistics@nationalindu.com,+1-225-594-2712,Boston,GA,Construction,Gold,50000,2022-08-30,Y
+CUST0161,Sigma Group,Jessica Davis,logistics@sigmagroup.com,+1-411-633-8912,Los Angeles,WA,Pharma,Gold,500000,2022-01-18,Y
+CUST0162,Beta Group,James Johnson,logistics@betagroup.com,+1-223-969-6620,Atlanta,NY,Healthcare,Silver,1000000,2018-12-24,Y
+CUST0163,Global Partners,Linda Brown,logistics@globalpartne.com,+1-614-744-4022,Atlanta,CA,Construction,Platinum,50000,2022-02-19,Y
+CUST0164,Star Holdings,David Miller,logistics@starholdings.com,+1-204-821-4519,Houston,TX,Food & Beverage,Gold,1000000,2018-07-28,Y
+CUST0165,Gamma Solutions,Jessica Brown,logistics@gammasolutio.com,+1-668-216-5298,Denver,CO,Chemicals,Bronze,1000000,2020-03-06,Y
+CUST0166,Beta Solutions,Jessica Davis,logistics@betasolution.com,+1-832-276-5873,Phoenix,MA,FMCG,Gold,100000,2019-10-04,Y
+CUST0167,Beta LLC,Jessica Williams,logistics@betallc.com,+1-723-497-7852,Dallas,MA,Healthcare,Platinum,500000,2019-01-16,Y
+CUST0168,United LLC,Michael Davis,logistics@unitedllc.com,+1-495-243-4065,Denver,WA,Pharma,Gold,250000,2018-01-20,Y
+CUST0169,Prime Industries,Linda Miller,logistics@primeindustr.com,+1-901-603-7809,Houston,CO,Pharma,Silver,50000,2021-03-03,N
+CUST0170,Omega Corp,Robert Brown,logistics@omegacorp.com,+1-750-395-3755,Houston,CO,FMCG,Platinum,1000000,2020-11-12,Y
+CUST0171,Omega Industries,Jessica Smith,logistics@omegaindustr.com,+1-978-836-8231,New York,AZ,Automotive,Platinum,50000,2022-02-16,Y
+CUST0172,Omega Corp,Linda Jones,logistics@omegacorp.com,+1-556-982-2425,Houston,CO,Manufacturing,Silver,100000,2022-07-19,Y
+CUST0173,Sigma Holdings,David Williams,logistics@sigmaholding.com,+1-830-242-4385,Charlotte,TX,Retail,Bronze,1000000,2019-07-30,Y
+CUST0174,Sigma Group,Robert Jones,logistics@sigmagroup.com,+1-726-795-2560,Los Angeles,CA,Construction,Gold,250000,2022-11-11,Y
+CUST0175,Gamma Ltd,Michael Garcia,logistics@gammaltd.com,+1-453-879-7434,Charlotte,CO,Healthcare,Bronze,500000,2020-02-08,Y
+CUST0176,Beta Partners,Robert Garcia,logistics@betapartners.com,+1-665-599-6362,Boston,MA,Retail,Gold,500000,2021-07-24,Y
+CUST0177,Beta Industries,David Brown,logistics@betaindustri.com,+1-639-944-4470,Atlanta,CO,Food & Beverage,Bronze,250000,2019-11-23,Y
+CUST0178,National Enterprises,Jessica Smith,logistics@nationalente.com,+1-247-201-8529,Los Angeles,IL,Manufacturing,Silver,500000,2020-07-23,N
+CUST0179,Delta LLC,Robert Williams,logistics@deltallc.com,+1-480-195-6905,Seattle,GA,Manufacturing,Bronze,100000,2018-04-17,Y
+CUST0180,United Ltd,David Johnson,logistics@unitedltd.com,+1-920-197-1017,Dallas,TX,Pharma,Gold,100000,2021-04-30,Y
+CUST0181,Star Corp,James Garcia,logistics@starcorp.com,+1-323-980-7919,Boston,CA,Pharma,Gold,100000,2020-02-24,Y
+CUST0182,Beta Solutions,Jessica Jones,logistics@betasolution.com,+1-340-491-3181,New York,CA,Manufacturing,Gold,1000000,2021-08-24,Y
+CUST0183,United Ltd,Michael Miller,logistics@unitedltd.com,+1-830-803-8248,Atlanta,TX,Manufacturing,Gold,100000,2022-03-22,Y
+CUST0184,Prime Solutions,David Garcia,logistics@primesolutio.com,+1-343-353-5537,Charlotte,NY,Automotive,Bronze,50000,2022-10-03,Y
+CUST0185,Delta Industries,Emily Miller,logistics@deltaindustr.com,+1-502-761-1894,Dallas,TX,Pharma,Platinum,50000,2019-05-09,Y
+CUST0186,Beta Industries,James Garcia,logistics@betaindustri.com,+1-524-235-7337,Phoenix,MA,Construction,Bronze,1000000,2021-10-30,Y
+CUST0187,Beta Corp,Sarah Smith,logistics@betacorp.com,+1-468-320-1652,Miami,IL,Construction,Bronze,1000000,2022-04-21,Y
+CUST0188,Prime Inc,Michael Jones,logistics@primeinc.com,+1-285-417-2294,Charlotte,AZ,Automotive,Silver,1000000,2019-11-01,Y
+CUST0189,Allied Inc,Robert Miller,logistics@alliedinc.com,+1-947-966-4909,Boston,IL,Automotive,Gold,500000,2018-08-26,Y
+CUST0190,Alpha Group,Michael Johnson,logistics@alphagroup.com,+1-212-824-3248,Phoenix,IL,Healthcare,Platinum,250000,2020-12-07,Y
+CUST0191,Omega LLC,Jessica Williams,logistics@omegallc.com,+1-967-899-5403,Charlotte,NY,Retail,Bronze,500000,2019-07-12,Y
+CUST0192,United Holdings,Sarah Davis,logistics@unitedholdin.com,+1-666-623-6900,Dallas,IL,Pharma,Silver,250000,2018-11-19,Y
+CUST0193,National Inc,Emily Smith,logistics@nationalinc.com,+1-245-979-1201,New York,TX,Retail,Platinum,250000,2020-02-24,Y
+CUST0194,Alpha Industries,David Brown,logistics@alphaindustr.com,+1-529-354-7819,Los Angeles,WA,Food & Beverage,Gold,1000000,2020-02-03,Y
+CUST0195,Alpha LLC,Emily Smith,logistics@alphallc.com,+1-610-170-8620,Boston,GA,Food & Beverage,Bronze,50000,2021-02-06,Y
+CUST0196,Delta Group,Robert Brown,logistics@deltagroup.com,+1-675-477-9083,Atlanta,TX,Chemicals,Silver,100000,2018-01-14,Y
+CUST0197,Delta Industries,Jessica Smith,logistics@deltaindustr.com,+1-543-101-7164,Chicago,GA,Manufacturing,Silver,1000000,2019-05-03,Y
+CUST0198,Gamma Group,Sarah Smith,logistics@gammagroup.com,+1-437-965-9515,Chicago,FL,Electronics,Platinum,50000,2021-04-04,Y
+CUST0199,Allied Partners,Sarah Smith,logistics@alliedpartne.com,+1-645-778-3141,Los Angeles,TX,Food & Beverage,Bronze,250000,2022-06-29,Y
+CUST0200,Sigma Solutions,Linda Jones,logistics@sigmasolutio.com,+1-439-176-4321,Charlotte,CA,FMCG,Gold,100000,2018-08-05,Y

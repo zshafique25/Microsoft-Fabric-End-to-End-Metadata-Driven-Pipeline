@@ -1,0 +1,51 @@
+lane_id,route_id,lane_code,lane_name,region,sub_region,lane_tier,avg_freight_rate,effective_date,expiry_date,last_updated_by,file_version
+LANE0001,RTE0001,NEW-CHA,New York to Charlotte,East,North,Secondary,3.7126,2023-01-01,2025-12-31,route.planner@apex.com,v2.0
+LANE0002,RTE0002,CHI-CHA,Chicago to Charlotte,North,East,Spot,3.9483,2023-01-01,2025-12-31,ops@apex.com,v1.0
+LANE0003,RTE0003,DEN-POR,Denver to Portland,North,East,Spot,7.0978,2023-01-01,2025-12-31,route.planner@apex.com,v2.0
+LANE0004,RTE0004,CHI-SAN,Chicago to San Diego,North,South,Secondary,2.5437,2023-01-01,2025-12-31,route.planner@apex.com,v2.0
+LANE0005,RTE0005,MIA-POR,Miami to Portland,East,North,Primary,6.2689,2023-01-01,2025-12-31,route.planner@apex.com,v2.0
+LANE0006,RTE0006,DAL-CHA,Dallas to Charlotte,North,East,Spot,7.3105,2023-01-01,2025-12-31,network.team@apex.com,v1.1
+LANE0007,RTE0007,LOS-CHA,Los Angeles to Charlotte,Central,West,Secondary,8.4947,2023-01-01,2025-12-31,ops@apex.com,v1.1
+LANE0008,RTE0008,SEA-MEM,Seattle to Memphis,South,West,Secondary,2.8934,2023-01-01,2025-12-31,ops@apex.com,v2.0
+LANE0009,RTE0009,LOS-BOS,Los Angeles to Boston,East,Central,Spot,3.2262,2023-01-01,2025-12-31,network.team@apex.com,v1.1
+LANE0010,RTE0010,MIA-LAS,Miami to Las Vegas,Central,East,Primary,4.2404,2023-01-01,2025-12-31,network.team@apex.com,v1.2
+LANE0011,RTE0011,DEN-TAM,Denver to Tampa,North,South,Spot,8.6771,2023-01-01,2025-12-31,ops@apex.com,v1.1
+LANE0012,RTE0012,LOS-POR,Los Angeles to Portland,West,East,Primary,6.2888,2023-01-01,2025-12-31,route.planner@apex.com,v1.2
+LANE0013,RTE0013,PHO-MEM,Phoenix to Memphis,South,East,Secondary,6.6335,2023-01-01,2025-12-31,network.team@apex.com,v1.1
+LANE0014,RTE0014,CHI-DET,Chicago to Detroit,East,East,Spot,5.9337,2023-01-01,2025-12-31,route.planner@apex.com,v1.2
+LANE0015,RTE0015,NEW-LAS,New York to Las Vegas,North,Central,Secondary,9.2225,2023-01-01,2025-12-31,network.team@apex.com,v1.0
+LANE0016,RTE0016,LOS-POR,Los Angeles to Portland,North,East,Primary,3.6204,2023-01-01,2025-12-31,network.team@apex.com,v1.0
+LANE0017,RTE0017,NEW-BOS,New York to Boston,West,West,Primary,6.3817,2023-01-01,2025-12-31,network.team@apex.com,v2.0
+LANE0018,RTE0018,LOS-SAN,Los Angeles to San Diego,West,West,Secondary,9.4591,2023-01-01,2025-12-31,route.planner@apex.com,v1.0
+LANE0019,RTE0019,NEW-CHA,New York to Charlotte,West,West,Secondary,7.5547,2023-01-01,2025-12-31,network.team@apex.com,v2.0
+LANE0020,RTE0020,LOS-CHA,Los Angeles to Charlotte,South,South,Spot,8.6213,2023-01-01,2025-12-31,route.planner@apex.com,v1.2
+LANE0021,RTE0021,DAL-MEM,Dallas to Memphis,Central,West,Secondary,6.9209,2023-01-01,2025-12-31,ops@apex.com,v1.0
+LANE0022,RTE0022,ATL-SAN,Atlanta to San Diego,Central,East,Primary,3.2361,2023-01-01,2025-12-31,network.team@apex.com,v2.0
+LANE0023,RTE0023,LOS-LAS,Los Angeles to Las Vegas,East,North,Primary,3.5544,2023-01-01,2025-12-31,network.team@apex.com,v1.2
+LANE0024,RTE0024,SEA-SAN,Seattle to San Diego,South,South,Primary,8.7501,2023-01-01,2025-12-31,network.team@apex.com,v1.1
+LANE0025,RTE0025,DAL-LAS,Dallas to Las Vegas,North,North,Secondary,5.8632,2023-01-01,2025-12-31,network.team@apex.com,v1.2
+LANE0026,RTE0026,DAL-SAN,Dallas to San Diego,Central,East,Secondary,3.3938,2023-01-01,2025-12-31,network.team@apex.com,v1.1
+LANE0027,RTE0027,LOS-LAS,Los Angeles to Las Vegas,South,North,Spot,8.753,2023-01-01,2025-12-31,network.team@apex.com,v1.0
+LANE0028,RTE0028,MIA-POR,Miami to Portland,North,West,Secondary,5.4445,2023-01-01,2025-12-31,route.planner@apex.com,v1.2
+LANE0029,RTE0029,HOU-TAM,Houston to Tampa,South,West,Spot,5.2638,2023-01-01,2025-12-31,ops@apex.com,v2.0
+LANE0030,RTE0030,PHO-SAN,Phoenix to San Diego,North,Central,Primary,7.1879,2023-01-01,2025-12-31,ops@apex.com,v1.1
+LANE0031,RTE0031,NEW-DET,New York to Detroit,East,East,Primary,7.3027,2023-01-01,2025-12-31,network.team@apex.com,v1.2
+LANE0032,RTE0032,DAL-LAS,Dallas to Las Vegas,East,West,Primary,3.0628,2023-01-01,2025-12-31,route.planner@apex.com,v1.1
+LANE0033,RTE0033,DEN-KAN,Denver to Kansas City,West,Central,Primary,3.4849,2023-01-01,2025-12-31,ops@apex.com,v1.2
+LANE0034,RTE0034,HOU-MIN,Houston to Minneapolis,East,East,Secondary,2.6108,2023-01-01,2025-12-31,network.team@apex.com,v1.0
+LANE0035,RTE0035,DAL-POR,Dallas to Portland,West,North,Spot,9.2834,2023-01-01,2025-12-31,ops@apex.com,v1.2
+LANE0036,RTE0036,LOS-MIN,Los Angeles to Minneapolis,North,East,Secondary,3.679,2023-01-01,2025-12-31,ops@apex.com,v2.0
+LANE0037,RTE0037,DEN-KAN,Denver to Kansas City,West,South,Secondary,2.6157,2023-01-01,2025-12-31,network.team@apex.com,v2.0
+LANE0038,RTE0038,DEN-MIN,Denver to Minneapolis,South,West,Primary,8.5379,2023-01-01,2025-12-31,network.team@apex.com,v1.0
+LANE0039,RTE0039,ATL-MIN,Atlanta to Minneapolis,Central,South,Spot,8.522,2023-01-01,2025-12-31,ops@apex.com,v1.0
+LANE0040,RTE0040,MIA-DET,Miami to Detroit,West,Central,Secondary,5.7164,2023-01-01,2025-12-31,network.team@apex.com,v1.1
+LANE0041,RTE0041,LOS-CHA,Los Angeles to Charlotte,South,South,Spot,2.1575,2023-01-01,2025-12-31,route.planner@apex.com,v1.2
+LANE0042,RTE0042,HOU-CHA,Houston to Charlotte,South,North,Spot,6.3464,2023-01-01,2025-12-31,route.planner@apex.com,v2.0
+LANE0043,RTE0043,SEA-LAS,Seattle to Las Vegas,North,West,Secondary,5.6785,2023-01-01,2025-12-31,route.planner@apex.com,v1.0
+LANE0044,RTE0044,DEN-MEM,Denver to Memphis,South,Central,Secondary,2.9128,2023-01-01,2025-12-31,ops@apex.com,v1.0
+LANE0045,RTE0045,HOU-POR,Houston to Portland,East,West,Spot,8.6576,2023-01-01,2025-12-31,ops@apex.com,v1.1
+LANE0046,RTE0046,PHO-KAN,Phoenix to Kansas City,South,South,Secondary,8.8012,2023-01-01,2025-12-31,ops@apex.com,v1.2
+LANE0047,RTE0047,ATL-CHA,Atlanta to Charlotte,Central,East,Secondary,7.0028,2023-01-01,2025-12-31,ops@apex.com,v2.0
+LANE0048,RTE0048,HOU-LAS,Houston to Las Vegas,East,North,Primary,3.5093,2023-01-01,2025-12-31,ops@apex.com,v2.0
+LANE0049,RTE0049,CHI-SAN,Chicago to San Diego,West,East,Primary,5.7101,2023-01-01,2025-12-31,ops@apex.com,v1.1
+LANE0050,RTE0050,CHI-KAN,Chicago to Kansas City,East,North,Spot,4.3257,2023-01-01,2025-12-31,ops@apex.com,v2.0
