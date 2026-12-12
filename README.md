@@ -16,9 +16,10 @@
 7. [Part 2: Silver layer (clean and enrich)](#part-2--silver-layer-clean-and-enrich)
 8. [Part 3: Gold layer (star schema)](#part-3--gold-layer-star-schema)
 9. [Data quality and data protection](#data-quality-and-data-protection)
-10. [Lessons learned](#lessons-learned)
-11. [How to run the project](#how-to-run-the-project)
-12. [What's next](#whats-next)
+10. [Results of the run](#results-of-the-run)
+11. [Lessons learned](#lessons-learned)
+12. [How to run the project](#how-to-run-the-project)
+13. [What's next](#whats-next)
  
 ---
  
@@ -271,6 +272,37 @@ The notebook checks that **valid rows + quarantined rows = de-duplicated rows**,
  
 ### Data protection
 `customer_id` is replaced by a SHA-256 `CustomerKey`. Reports can still analyse per customer, but the real ID never reaches Silver or Gold.
+ 
+---
+
+## Results of the run
+ 
+Numbers from the full notebook run on the real data:
+ 
+**Silver: from raw shipments to trusted shipments**
+ 
+| Stage | Rows | Note |
+|---|---|---|
+| Raw shipments in Bronze | 5,653 | 5,000 from batch loading, the rest from incremental loading |
+| Duplicates removed | 0 | every `shipment_id` was already unique |
+| **Valid, saved to Silver** | **5,358** | 94.8% of the raw rows |
+| **Quarantined** | **295** | 5.2%, each with its rejection reason |
+ 
+Valid + quarantine = 5,358 + 295 = 5,653, so **no row was lost**. The joins did not change the row count (5,358 before and after), and there are no duplicate column names. `silver_freight_transactions` has **48 columns** and one row per `shipment_id`.
+ 
+**Gold: the star schema**
+ 
+| Table | Rows | Columns |
+|---|---|---|
+| `fact_shipments` | 5,358 | 24 |
+| `dim_carrier` | 30 | 10 |
+| `dim_customer` | 200 | 6 |
+| `dim_route` | 50 | 14 |
+| `dim_date` | 1,375 | 10 |
+ 
+**Checks that passed**
+- The fuel table has exactly one row per month (0 months with duplicates), so the fuel join is safe.
+- All 7 Gold integrity checks returned `OK`: the fact table has the same row count as Silver, and every carrier, customer, route and date key exists in its dimension.
  
 ---
  
