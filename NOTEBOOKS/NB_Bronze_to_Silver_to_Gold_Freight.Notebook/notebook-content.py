@@ -757,7 +757,7 @@ display(quarantine_check.groupBy("RejectionReason").count().orderBy(f.desc("coun
 # | `dim_route` | Dimension | route (with its lane) | `route_id` |
 # | `dim_date` | Dimension | calendar day | `Date` / `DateKey` |
 # 
-# **One shared date table.** The fact table has three dates (shipment, estimated delivery, actual delivery). Instead of building three calendars, we build **one** `dim_date` and connect all three date columns to it. This is called a *role-playing dimension*. In Power BI you create three relationships (one active, two inactive) and pick the one you need with `USERELATIONSHIP`.
+# **One shared date table.** The fact table has three dates (shipment, estimated delivery, actual delivery). Instead of building three calendars, we build **one** `dim_date` and connect all three date keys (`ShipDateKey`, `EstimatedDeliveryKey`, `ActualDeliveryKey`) to its `DateKey`. This is called a *role-playing dimension*. In Power BI you create three relationships (one active, two inactive) and pick the one you need with `USERELATIONSHIP`.
 
 
 # CELL ********************
@@ -906,14 +906,19 @@ save_gold(dim_date, "dim_date")
 # ## Step 12 · Build the fact table
 # 
 # `fact_shipments` has **one row per shipment**. It contains:
-# - **keys** that point to the dimensions (`carrier_id`, `CustomerKey`, `route_id`, and the three dates),
+# - **keys** that point to the dimensions (`carrier_id`, `CustomerKey`, `route_id`, and the three date keys `ShipDateKey`, `EstimatedDeliveryKey`, `ActualDeliveryKey`),
 # - **descriptive attributes** of the shipment itself (status, freight type, ports),
 # - **measures**, the numbers we add up and average (weight, rate, revenue, fuel surcharge, diesel price, `IsOnTime`),
 # - **lineage** columns.
 # 
-# All three dates are plain dates (no time), so they match `dim_date[Date]` exactly.
+# A date key is the date written as a number (`2024-03-17` → `20240317`), which matches `dim_date[DateKey]`. `ActualDeliveryKey` is empty for shipments that are not delivered yet. The three plain dates stay in the table too, because they are handy for calculations such as days late.
 
 # CELL ********************
+
+def date_key(col_name):
+    # Turn a date into a number: 2024-03-17 -> 20240317 (an empty date stays empty)
+    return f.date_format(f.to_date(col_name), "yyyyMMdd").cast("int")
+
 
 fact_shipments = df_silver.select(
     # ── keys -> dimensions ──
@@ -922,7 +927,12 @@ fact_shipments = df_silver.select(
     # ── shipment attributes ──
     "shipment_status", "freight_type", "origin_port_code", "destination_port_code",
 
-    # ── dates -> dim_date[Date] ──
+    # ── date keys -> dim_date[DateKey]  (use these for the Power BI relationships) ──
+    date_key("shipment_date").alias("ShipDateKey"),
+    date_key("estimated_delivery").alias("EstimatedDeliveryKey"),
+    date_key("actual_delivery").alias("ActualDeliveryKey"),
+
+    # ── the dates themselves (handy for calculations such as days late) ──
     f.to_date("shipment_date").alias("shipment_date"),
     f.to_date("estimated_delivery").alias("estimated_delivery"),
     f.to_date("actual_delivery").alias("actual_delivery"),
@@ -967,10 +977,10 @@ checks = {
     "carrier_id not in dim_carrier":            count_orphans(fact, "carrier_id", "dim_carrier", "carrier_id"),
     "CustomerKey not in dim_customer":          count_orphans(fact, "CustomerKey", "dim_customer", "CustomerKey"),
     "route_id not in dim_route":                count_orphans(fact, "route_id", "dim_route", "route_id"),
-    "shipment_date not in dim_date":            count_orphans(fact, "shipment_date", "dim_date", "Date"),
-    # undelivered shipments legitimately have no actual_delivery, so only test the filled ones
-    "estimated_delivery not in dim_date":       count_orphans(fact.filter("estimated_delivery IS NOT NULL"), "estimated_delivery", "dim_date", "Date"),
-    "actual_delivery not in dim_date":          count_orphans(fact.filter("actual_delivery IS NOT NULL"), "actual_delivery", "dim_date", "Date"),
+    "ShipDateKey not in dim_date":              count_orphans(fact, "ShipDateKey", "dim_date", "DateKey"),
+    # undelivered shipments legitimately have no actual delivery date, so only test the filled ones
+    "EstimatedDeliveryKey not in dim_date":     count_orphans(fact.filter("EstimatedDeliveryKey IS NOT NULL"), "EstimatedDeliveryKey", "dim_date", "DateKey"),
+    "ActualDeliveryKey not in dim_date":        count_orphans(fact.filter("ActualDeliveryKey IS NOT NULL"), "ActualDeliveryKey", "dim_date", "DateKey"),
 }
 
 for name, value in checks.items():
