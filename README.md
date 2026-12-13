@@ -4,22 +4,33 @@
  
 > **Status:** Data engineering is complete (batch loading, incremental loading, Bronze, Silver and Gold). The semantic model and the Power BI report come next. See [What's next](#whats-next).
  
+<p align="center">
+  <img src="docs/Opex_Logistics_Architecture_v2.svg" alt="Opex Logistics architecture: sources, Data Factory ingestion, Bronze, Silver and Gold in a Fabric Lakehouse, then the planned semantic model and Power BI report" width="100%">
+</p>
 ---
  
 ## Table of contents
-1. [The project in one minute](#the-project-in-one-minute)
-2. [The business problem](#the-business-problem)
-3. [Architecture](#architecture)
-4. [Tech stack](#tech-stack)
-5. [Data sources](#data-sources)
-6. [Part 1: Loading data into Bronze](#part-1--loading-data-into-bronze)
-7. [Part 2: Silver layer (clean and enrich)](#part-2--silver-layer-clean-and-enrich)
-8. [Part 3: Gold layer (star schema)](#part-3--gold-layer-star-schema)
-9. [Data quality and data protection](#data-quality-and-data-protection)
-10. [Results of the run](#results-of-the-run)
-11. [Lessons learned](#lessons-learned)
-12. [How to run the project](#how-to-run-the-project)
-13. [What's next](#whats-next)
+- [Opex Logistics: Unified Freight Intelligence Platform](#opex-logistics-unified-freight-intelligence-platform)
+  - [](#)
+  - [Table of contents](#table-of-contents)
+  - [The project in one minute](#the-project-in-one-minute)
+  - [The business problem](#the-business-problem)
+  - [Architecture](#architecture)
+  - [Tech stack](#tech-stack)
+  - [Data sources](#data-sources)
+  - [Part 1: Loading data into Bronze](#part-1-loading-data-into-bronze)
+    - [1.1 Batch loading: the one-time load of history](#11-batch-loading-the-one-time-load-of-history)
+    - [1.2 Incremental loading: only the new shipments](#12-incremental-loading-only-the-new-shipments)
+    - [1.3 Reference data: dimension files and fuel prices](#13-reference-data-dimension-files-and-fuel-prices)
+  - [Part 2: Silver layer (clean and enrich)](#part-2-silver-layer-clean-and-enrich)
+  - [Part 3: Gold layer (star schema)](#part-3-gold-layer-star-schema)
+  - [Data quality and data protection](#data-quality-and-data-protection)
+    - [Validation rules](#validation-rules)
+    - [Data protection](#data-protection)
+  - [Results of the run](#results-of-the-run)
+  - [Lessons learned](#lessons-learned)
+  - [How to run the project](#how-to-run-the-project)
+  - [What's next](#whats-next)
  
 ---
  
@@ -29,61 +40,51 @@ Opex Logistics is a freight company. Its shipment data sits in an ERP system, wh
  
 This project builds **one trusted place for all of that data**:
  
-| | What happens | Where |
-|---|---|---|
+|       | What happens                                                                         | Where  |
+| ----- | ------------------------------------------------------------------------------------ | ------ |
 | **1** | Shipment history is copied from the source in **batches**, driven by a control table | Bronze |
-| **2** | New shipments keep arriving, and an **incremental load** picks up only the new ones | Bronze |
-| **3** | Reference files (carriers, SLA, customers, routes, lanes, fuel prices) are loaded | Bronze |
-| **4** | Data is **cleaned, checked and combined**. Bad rows go to a quarantine table | Silver |
-| **5** | Data is reshaped into a **star schema** for Power BI | Gold |
+| **2** | New shipments keep arriving, and an **incremental load** picks up only the new ones  | Bronze |
+| **3** | Reference files (carriers, SLA, customers, routes, lanes, fuel prices) are loaded    | Bronze |
+| **4** | Data is **cleaned, checked and combined**. Bad rows go to a quarantine table         | Silver |
+| **5** | Data is reshaped into a **star schema** for Power BI                                 | Gold   |
  
 ---
  
 ## The business problem
  
-| Problem | What it causes |
-|---|---|
-| Reports arrive **36–72 hours late** | Decisions are made on old data |
-| Data is **scattered** across the ERP, CSV files and Excel | Analysts spend most of their time joining tables |
-| **No single truth**: East and West regions report different on-time % for the same carriers | Carrier SLA breaches get disputed |
-| The live shipment-tracking system **must not be disturbed** | Analytics has to run separately from it |
+| Problem                                                                                     | What it causes                                   |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Reports arrive **36–72 hours late**                                                         | Decisions are made on old data                   |
+| Data is **scattered** across the ERP, CSV files and Excel                                   | Analysts spend most of their time joining tables |
+| **No single truth**: East and West regions report different on-time % for the same carriers | Carrier SLA breaches get disputed                |
+| The live shipment-tracking system **must not be disturbed**                                 | Analytics has to run separately from it          |
  
 **Goal:** one governed source of freight data, refreshed daily and ready by **07:00 AM**, with zero data loss, full lineage, and no personal data in reports.
  
 The finished model must answer these questions:
  
-| Question | KPI |
-|---|---|
-| Did we deliver when we promised? | On-time % |
-| How many days late or early? | Average delay (days) |
-| Did the carrier break its SLA? | SLA breaches and penalty $ |
-| One status label for the report? | On Time / Breached / In Transit |
-| How long did the trip really take? | Average transit days |
-| Is the route slower than planned? | Days vs route plan |
+| Question                                | KPI                              |
+| --------------------------------------- | -------------------------------- |
+| Did we deliver when we promised?        | On-time %                        |
+| How many days late or early?            | Average delay (days)             |
+| Did the carrier break its SLA?          | SLA breaches and penalty $       |
+| One status label for the report?        | On Time / Breached / In Transit  |
+| How long did the trip really take?      | Average transit days             |
+| Is the route slower than planned?       | Days vs route plan               |
 | How much fuel do we bill, and in total? | Fuel surcharge and total revenue |
-| Who pays best per kg? | Revenue per kg and priority band |
+| Who pays best per kg?                   | Revenue per kg and priority band |
  
 ---
  
 ## Architecture
+
+  The diagram at the top of this page shows the full flow: sources → Data Factory ingestion → Bronze → Silver → Gold, then the planned semantic model and Power BI report.
  
-```
-  SOURCES                         BRONZE                 SILVER                  GOLD                   CONSUME
-  (raw)                           (raw copy)             (clean + enrich)        (star schema)
- 
-  dbo.shipments ── batch load ─┐
-                 ── incremental ┤
-                                ├─►  Opex_Bronze  ─►  Opex_Silver  ─►  Opex_Gold  ─►  Semantic model
-  carriers, SLA, customers,     │    7 tables         silver table      fact + 4 dims    + Power BI
-  routes, lanes (CSV) ──────────┤                     + quarantine                       (next phase)
-  fuel prices (CSV) ────────────┘
-```
- 
-| Layer | Schema | In plain words |
-|---|---|---|
-| **Bronze** | `Opex_Bronze` | An exact copy of the source. Nothing is fixed, and history is kept. |
+| Layer      | Schema        | In plain words                                                                           |
+| ---------- | ------------- | ---------------------------------------------------------------------------------------- |
+| **Bronze** | `Opex_Bronze` | An exact copy of the source. Nothing is fixed, and history is kept.                      |
 | **Silver** | `Opex_Silver` | Clean and trusted: duplicates removed, rules applied, tables joined, bad rows set aside. |
-| **Gold** | `Opex_Gold` | Built for reporting: a star schema with no personal data. |
+| **Gold**   | `Opex_Gold`   | Built for reporting: a star schema with no personal data.                                |
  
 ---
  
@@ -101,24 +102,24 @@ The finished model must answer these questions:
  
 **How the source is set up.** To stand in for an ERP database such as Oracle or SQL Server, three CSV files were uploaded to the Lakehouse and turned into tables in its `dbo` schema. The pipelines read them through the Lakehouse **SQL analytics endpoint**, using a SQL Server connection named `SQL erp connection`. This way the pipelines behave exactly as they would against a real ERP.
  
-| Source table | Content | Shipments |
-|---|---|---|
-| `dbo.shipments` | Shipments for 2023 and 2024 (`SHP0000001` to `SHP0005000`) | 5,000 |
-| `dbo.shipments_2025` | A complete year, loaded as "new data" | – |
-| `dbo.shipments_2026` | A year still in progress, loaded as "new data" | – |
+| Source table         | Content                                                    | Shipments |
+| -------------------- | ---------------------------------------------------------- | --------- |
+| `dbo.shipments`      | Shipments for 2023 and 2024 (`SHP0000001` to `SHP0005000`) | 5,000     |
+| `dbo.shipments_2025` | A complete year, loaded as "new data"                      | –         |
+| `dbo.shipments_2026` | A year still in progress, loaded as "new data"             | –         |
  
 **Reference files** (stored in the Lakehouse `Files` area):
  
-| Source | Format | Loaded by | Bronze table |
-|---|---|---|---|
-| Shipments | SQL table | `Batch Loading`, then `PL_Shipments_Incremental` | `shipments` |
-| Carriers (2026 mapping) | CSV | `Pipeline_for_dim_tables` | `carriers updated mapping 2026` |
-| Carriers | CSV | `Pipeline_for_dim_tables` | `carriers` |
-| Carrier SLA | CSV | `Pipeline_for_dim_tables` | `carrier_sla` |
-| Customers | CSV | `Pipeline_for_dim_tables` | `customers` |
-| Routes | CSV | `Pipeline_for_dim_tables` | `routes` |
-| Lane mapping | CSV | `Pipeline_for_dim_tables` | `lane_mapping` |
-| Fuel prices (several `fuel*.csv` files) | CSV | `Pipeline_for_Fuel_Charges` | `fuel charges` |
+| Source                                  | Format    | Loaded by                                        | Bronze table                    |
+| --------------------------------------- | --------- | ------------------------------------------------ | ------------------------------- |
+| Shipments                               | SQL table | `Batch Loading`, then `PL_Shipments_Incremental` | `shipments`                     |
+| Carriers (2026 mapping)                 | CSV       | `Pipeline_for_dim_tables`                        | `carriers updated mapping 2026` |
+| Carriers                                | CSV       | `Pipeline_for_dim_tables`                        | `carriers`                      |
+| Carrier SLA                             | CSV       | `Pipeline_for_dim_tables`                        | `carrier_sla`                   |
+| Customers                               | CSV       | `Pipeline_for_dim_tables`                        | `customers`                     |
+| Routes                                  | CSV       | `Pipeline_for_dim_tables`                        | `routes`                        |
+| Lane mapping                            | CSV       | `Pipeline_for_dim_tables`                        | `lane_mapping`                  |
+| Fuel prices (several `fuel*.csv` files) | CSV       | `Pipeline_for_Fuel_Charges`                      | `fuel charges`                  |
  
 ---
  
@@ -132,13 +133,13 @@ Instead of hard-coding the chunks, the plan lives in a **control table**, and th
  
 **The control table** `dbo.ShipmentsControlTable` (created by the `ShipmentsControlTable` notebook):
  
-| Column | Meaning |
-|---|---|
-| `TaskID` | Batch number |
-| `SourceTableName` | Table to read from |
-| `FilterQuery` | The SQL that selects this batch |
-| `DestinationTable` | Bronze table to write to |
-| `CopyEnable` | On/off flag for the batch |
+| Column             | Meaning                         |
+| ------------------ | ------------------------------- |
+| `TaskID`           | Batch number                    |
+| `SourceTableName`  | Table to read from              |
+| `FilterQuery`      | The SQL that selects this batch |
+| `DestinationTable` | Bronze table to write to        |
+| `CopyEnable`       | On/off flag for the batch       |
  
 It holds **4 batches of 1,250 shipments**: `SHP0000001–SHP0001250`, `SHP0001251–SHP0002500`, `SHP0002501–SHP0003750` and `SHP0003751–SHP0005000`.
  
@@ -198,10 +199,10 @@ PL_Master_IncrementalLoad                      (the "conductor": loops over the 
  
 ### 1.3 Reference data: dimension files and fuel prices
  
-| Pipeline | What it does |
-|---|---|
-| **`Pipeline_for_dim_tables`** | Takes a list of file names (parameter `files`) and loops over it, running 3 copies in parallel. Each name `X` is read from `Files/X.csv` and written to the Bronze table `X`. |
-| **`Pipeline_for_Fuel_Charges`** | Reads **every file matching `fuel*.csv`** and combines them into one Bronze table, `fuel charges`. |
+| Pipeline                        | What it does                                                                                                                                                                  |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`Pipeline_for_dim_tables`**   | Takes a list of file names (parameter `files`) and loops over it, running 3 copies in parallel. Each name `X` is read from `Files/X.csv` and written to the Bronze table `X`. |
+| **`Pipeline_for_Fuel_Charges`** | Reads **every file matching `fuel*.csv`** and combines them into one Bronze table, `fuel charges`.                                                                            |
  
 Both append into `Opex_Bronze`.
 
@@ -213,15 +214,15 @@ Both append into `Opex_Bronze`.
  
 Notebook: [`NB_Bronze_to_Silver_to_Gold_Freight`](notebooks/NB_Bronze_to_Silver_to_Gold_Freight.ipynb), Part 1.
  
-| Step | What happens |
-|---|---|
-| **Prepare reference tables** | Keep the needed columns, clean stray characters, remove duplicate keys, rename clashing columns (`region` → `route_region`). |
-| **Remove duplicate shipments** | One row per `shipment_id`. |
-| **Validate** | Rules split shipments into *valid* and *quarantine* (see [Data quality](#data-quality-and-data-protection)). |
-| **Calculate** | `IsOnTime`: delivered on or before the estimated date. It is empty for shipments not yet delivered. |
-| **Enrich** | Left-join carriers + SLA, routes, lanes, customers and the month's fuel prices. |
-| **Check the joins** | No duplicate columns, row count unchanged, unmatched keys counted. |
-| **Save** | `silver_freight_transactions` (one row per valid shipment) and `quarantine_shipments`. |
+| Step                           | What happens                                                                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Prepare reference tables**   | Keep the needed columns, clean stray characters, remove duplicate keys, rename clashing columns (`region` → `route_region`). |
+| **Remove duplicate shipments** | One row per `shipment_id`.                                                                                                   |
+| **Validate**                   | Rules split shipments into *valid* and *quarantine* (see [Data quality](#data-quality-and-data-protection)).                 |
+| **Calculate**                  | `IsOnTime`: delivered on or before the estimated date. It is empty for shipments not yet delivered.                          |
+| **Enrich**                     | Left-join carriers + SLA, routes, lanes, customers and the month's fuel prices.                                              |
+| **Check the joins**            | No duplicate columns, row count unchanged, unmatched keys counted.                                                           |
+| **Save**                       | `silver_freight_transactions` (one row per valid shipment) and `quarantine_shipments`.                                       |
  
 Every Silver row records **when** it was processed, **from where**, and **by which run** (`IngestionDate`, `SourceFile`, `PipelineRunID`).
  
@@ -241,13 +242,13 @@ Notebook: same file, Part 2.
                        dim_date
 ```
  
-| Table | Type | One row per |
-|---|---|---|
-| `fact_shipments` | Fact | shipment |
-| `dim_carrier` | Dimension | carrier (with its SLA terms) |
-| `dim_customer` | Dimension | customer (masked) |
-| `dim_route` | Dimension | route (merged with its lane) |
-| `dim_date` | Dimension | calendar day |
+| Table            | Type      | One row per                  |
+| ---------------- | --------- | ---------------------------- |
+| `fact_shipments` | Fact      | shipment                     |
+| `dim_carrier`    | Dimension | carrier (with its SLA terms) |
+| `dim_customer`   | Dimension | customer (masked)            |
+| `dim_route`      | Dimension | route (merged with its lane) |
+| `dim_date`       | Dimension | calendar day                 |
  
 - **One shared date table** serves all three dates in the fact table. The fact table carries three date keys (`ShipDateKey`, `EstimatedDeliveryKey`, `ActualDeliveryKey`, written like `20240317`) that match `dim_date[DateKey]`.
 - **Route and lane are merged**, because each route has exactly one lane.
@@ -260,13 +261,13 @@ Notebook: same file, Part 2.
 ### Validation rules
 Rows that fail a rule go to `Opex_Silver.quarantine_shipments` **with the reason**. They are not silently deleted.
  
-| Rule | Reason code |
-|---|---|
-| Missing `shipment_id` | `NULL_SHIPMENT_ID` |
-| `weight_kg` missing or ≤ 0 | `INVALID_WEIGHT` |
-| `freight_revenue` missing | `NULL_REVENUE` |
-| Cancelled in the source (`is_void = 'Y'`) | `VOID_SHIPMENT` |
-| Delivered before it was shipped | `DELIVERED_BEFORE_SHIPPED` |
+| Rule                                      | Reason code                |
+| ----------------------------------------- | -------------------------- |
+| Missing `shipment_id`                     | `NULL_SHIPMENT_ID`         |
+| `weight_kg` missing or ≤ 0                | `INVALID_WEIGHT`           |
+| `freight_revenue` missing                 | `NULL_REVENUE`             |
+| Cancelled in the source (`is_void = 'Y'`) | `VOID_SHIPMENT`            |
+| Delivered before it was shipped           | `DELIVERED_BEFORE_SHIPPED` |
  
 The notebook checks that **valid rows + quarantined rows = de-duplicated rows**, so nothing disappears.
  
@@ -281,24 +282,24 @@ Numbers from the full notebook run on the real data:
  
 **Silver: from raw shipments to trusted shipments**
  
-| Stage | Rows | Note |
-|---|---|---|
-| Raw shipments in Bronze | 5,653 | 5,000 from batch loading, the rest from incremental loading |
-| Duplicates removed | 0 | every `shipment_id` was already unique |
-| **Valid, saved to Silver** | **5,358** | 94.8% of the raw rows |
-| **Quarantined** | **295** | 5.2%, each with its rejection reason |
+| Stage                      | Rows      | Note                                                        |
+| -------------------------- | --------- | ----------------------------------------------------------- |
+| Raw shipments in Bronze    | 5,653     | 5,000 from batch loading, the rest from incremental loading |
+| Duplicates removed         | 0         | every `shipment_id` was already unique                      |
+| **Valid, saved to Silver** | **5,358** | 94.8% of the raw rows                                       |
+| **Quarantined**            | **295**   | 5.2%, each with its rejection reason                        |
  
 Valid + quarantine = 5,358 + 295 = 5,653, so **no row was lost**. The joins did not change the row count (5,358 before and after), and there are no duplicate column names. `silver_freight_transactions` has **48 columns** and one row per `shipment_id`.
  
 **Gold: the star schema**
  
-| Table | Rows | Columns |
-|---|---|---|
-| `fact_shipments` | 5,358 | 24 |
-| `dim_carrier` | 30 | 10 |
-| `dim_customer` | 200 | 6 |
-| `dim_route` | 50 | 14 |
-| `dim_date` | 1,375 | 10 |
+| Table            | Rows  | Columns |
+| ---------------- | ----- | ------- |
+| `fact_shipments` | 5,358 | 24      |
+| `dim_carrier`    | 30    | 10      |
+| `dim_customer`   | 200   | 6       |
+| `dim_route`      | 50    | 14      |
+| `dim_date`       | 1,375 | 10      |
  
 **Checks that passed**
 - The fuel table has exactly one row per month (0 months with duplicates), so the fuel join is safe.
@@ -318,14 +319,14 @@ My first run of `Batch Loading` had the ForEach in its default (parallel) mode. 
  
 Run in this order, with `Opex_Logistics_Lakehouse` as the default Lakehouse:
  
-| # | Run | Purpose |
-|---|---|---|
-| 1 | `ShipmentsControlTable` notebook | Create and fill the control table |
-| 2 | `Batch Loading` pipeline | Load the first 5,000 shipments into Bronze |
-| 3 | `Pipeline_for_dim_tables` | Load carriers, SLA, customers, routes, lanes |
-| 4 | `Pipeline_for_Fuel_Charges` | Load the fuel price files |
-| 5 | `PL_Master_IncrementalLoad` | Load new shipments (repeat whenever new data arrives) |
-| 6 | `NB_Bronze_to_Silver_to_Gold_Freight` | Build Silver, quarantine and all Gold tables |
+| #   | Run                                   | Purpose                                               |
+| --- | ------------------------------------- | ----------------------------------------------------- |
+| 1   | `ShipmentsControlTable` notebook      | Create and fill the control table                     |
+| 2   | `Batch Loading` pipeline              | Load the first 5,000 shipments into Bronze            |
+| 3   | `Pipeline_for_dim_tables`             | Load carriers, SLA, customers, routes, lanes          |
+| 4   | `Pipeline_for_Fuel_Charges`           | Load the fuel price files                             |
+| 5   | `PL_Master_IncrementalLoad`           | Load new shipments (repeat whenever new data arrives) |
+| 6   | `NB_Bronze_to_Silver_to_Gold_Freight` | Build Silver, quarantine and all Gold tables          |
  
 > **Important:** every load **appends**. If you run a pipeline a second time, clear its Bronze table first, or you will load duplicates.
  

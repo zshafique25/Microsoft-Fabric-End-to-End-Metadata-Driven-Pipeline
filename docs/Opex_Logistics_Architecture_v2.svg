@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1380" viewBox="0 0 2000 1380">
+<defs>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#1C3154" flood-opacity="0.07"/></filter>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#3159C9"/></marker>
+  <linearGradient id="bronze" x1="0" x2="1"><stop offset="0" stop-color="#FFF1E8"/><stop offset="1" stop-color="#FFF8F2"/></linearGradient>
+  <linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#F1F4F8"/><stop offset="1" stop-color="#FAFBFD"/></linearGradient>
+  <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#FFF7DF"/><stop offset="1" stop-color="#FFFCF2"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="2000" height="1380" rx="0" fill="#F4F6FA" stroke="none" stroke-width="0" />
+<rect x="24" y="22" width="1952" height="1336" rx="22" fill="#FFFFFF" stroke="#E7EBF3" stroke-width="1.5" />
+<rect x="64" y="58" width="8" height="90" rx="4" fill="#3159C9" stroke="none" stroke-width="0" />
+<text x="92" y="91" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="0.3">Opex Logistics</text>
+<text x="92" y="139" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="43" font-weight="800" fill="#19263D" text-anchor="start" >Unified Freight Intelligence Architecture</text>
+<text x="94" y="176" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="500" fill="#66738A" text-anchor="start" >Microsoft Fabric  •  Metadata-driven batch + incremental loading  •  Bronze → Silver → Gold</text>
+<rect x="1535" y="65" width="338" height="28" rx="14" fill="#EAF7F0" stroke="none" stroke-width="1" />
+<text x="1704.0" y="84" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#1B8054" text-anchor="middle" letter-spacing="0.5">DATA ENGINEERING COMPLETE  ·  BI NEXT</text>
+<g transform="translate(1730 115)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="20" cy="20" r="15"/><path d="M20 11v10l7 4"/>
+</g>
+<text x="1780" y="130" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700" fill="#758198" text-anchor="start" letter-spacing="1">DAILY TARGET</text>
+<text x="1780" y="153" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#273651" text-anchor="start" >Ready by 07:00 AM</text>
+<circle cx="76" cy="215" r="13" fill="#EAF0FF" stroke="none" stroke-width="1"/>
+<text x="76" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#3159C9" text-anchor="middle" >1</text>
+<text x="100" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="1">SOURCE SYSTEMS</text>
+<circle cx="382" cy="215" r="13" fill="#EAF0FF" stroke="none" stroke-width="1"/>
+<text x="382" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#3159C9" text-anchor="middle" >2</text>
+<text x="406" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="1">INGESTION &amp; ORCHESTRATION</text>
+<circle cx="738" cy="215" r="13" fill="#EAF0FF" stroke="none" stroke-width="1"/>
+<text x="738" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#3159C9" text-anchor="middle" >3</text>
+<text x="762" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="1">FABRIC MEDALLION PROCESSING</text>
+<circle cx="1664" cy="215" r="13" fill="#EAF0FF" stroke="none" stroke-width="1"/>
+<text x="1664" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#3159C9" text-anchor="middle" >4</text>
+<text x="1688" y="220" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="1">CONSUMPTION</text>
+<rect x="64" y="245" width="280" height="425" rx="18" fill="#FFFFFF" stroke="#D8E0EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="370" y="245" width="330" height="425" rx="18" fill="#FFFFFF" stroke="#D8E0EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="726" y="245" width="900" height="425" rx="20" fill="#FBFCFE" stroke="#BFCDF3" stroke-width="2" />
+<rect x="1652" y="245" width="284" height="425" rx="18" fill="#FFFFFF" stroke="#D8E0EE" stroke-width="2" filter="url(#shadow)"/>
+<path d="M348 455 L363 455" fill="none" stroke="#3159C9" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M704 455 L719 455" fill="none" stroke="#3159C9" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1630 455 L1645 455" fill="none" stroke="#3159C9" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<g transform="translate(86 267)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="4" width="30" height="12" rx="3"/><rect x="5" y="24" width="30" height="12" rx="3"/><path d="M11 10h.1M16 10h.1M11 30h.1M16 30h.1M23 10h7M23 30h7M20 16v8"/>
+</g>
+<text x="137" y="287" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.4">ERP / SQL ENDPOINT</text>
+<text x="86" y="327" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#3159C9" text-anchor="start" >Shipment tables</text>
+<text x="86" y="352" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="500" fill="#45536B" text-anchor="start" >dbo.shipments (2023–24)</text>
+<text x="86" y="374" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >shipments_2025 · shipments_2026</text>
+<path d="M86 393 L322 393" fill="none" stroke="#E6EAF1" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(86 408)" fill="none" stroke="#7A58C8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 8h12l4 4h12v20H6z"/><path d="M6 13h28"/><path d="M13 21h14M13 26h11"/>
+</g>
+<text x="137" y="431" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.4">REFERENCE FILES</text>
+<text x="86" y="469" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#3159C9" text-anchor="start" >CSV / Excel inputs</text>
+<text x="86" y="495" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#45536B" text-anchor="start" >Carriers + SLA · customers</text>
+<text x="86" y="519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#45536B" text-anchor="start" >Routes + lanes · monthly fuel</text>
+<rect x="84" y="544" width="240" height="94" rx="12" fill="#F7F9FD" stroke="#E6EAF2" stroke-width="1" />
+<text x="101" y="571" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#24324A" text-anchor="start" >Analytics runs separately</text>
+<text x="101" y="594" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >Live shipment tracking stays</text>
+<text x="101" y="615" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >undisturbed.</text>
+<g transform="translate(392 267)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="8" cy="8" r="4"/><circle cx="32" cy="8" r="4"/><circle cx="20" cy="32" r="4"/><path d="M12 8h16M8 12v8c0 4 3 6 7 6h1M32 12v8c0 4-3 6-7 6h-1M20 28V18"/>
+</g>
+<text x="443" y="287" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.3">FABRIC DATA FACTORY</text>
+<rect x="390" y="316" width="290" height="98" rx="13" fill="#F7F9FF" stroke="#DDE5F7" stroke-width="1.5" />
+<rect x="405" y="328" width="95" height="28" rx="14" fill="#EEF3FF" stroke="none" stroke-width="1" />
+<text x="452.5" y="347" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#3159C9" text-anchor="middle" letter-spacing="0.5">BATCH LOAD</text>
+<text x="405" y="381" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#24324A" text-anchor="start" >Control table · 4 × 1,250</text>
+<text x="405" y="401" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Sequential writes to Delta</text>
+<rect x="390" y="426" width="290" height="105" rx="13" fill="#F7F9FF" stroke="#DDE5F7" stroke-width="1.5" />
+<rect x="405" y="438" width="125" height="28" rx="14" fill="#EEF3FF" stroke="none" stroke-width="1" />
+<text x="467.5" y="457" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#3159C9" text-anchor="middle" letter-spacing="0.5">INCREMENTAL</text>
+<text x="405" y="491" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#24324A" text-anchor="start" >Watermark: MAX(shipment_id)</text>
+<text x="405" y="514" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Copy new IDs only · safe reruns</text>
+<rect x="390" y="543" width="290" height="102" rx="13" fill="#F7F9FF" stroke="#DDE5F7" stroke-width="1.5" />
+<rect x="405" y="555" width="132" height="28" rx="14" fill="#F3EDFF" stroke="none" stroke-width="1" />
+<text x="471.0" y="574" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7250B8" text-anchor="middle" letter-spacing="0.5">REFERENCE + FUEL</text>
+<text x="405" y="608" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#24324A" text-anchor="start" >Dimension files · fuel*.csv</text>
+<text x="405" y="628" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Append into Bronze tables</text>
+<g transform="translate(749 260)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 3l3.8 11.2L35 18l-11.2 3.8L20 33l-3.8-11.2L5 18l11.2-3.8z"/><path d="M32 28l1.5 4.5L38 34l-4.5 1.5L32 40l-1.5-4.5L26 34l4.5-1.5z"/>
+</g>
+<text x="800" y="280" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.5">PYSPARK + SPARK SQL</text>
+<text x="1597" y="278" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#657188" text-anchor="end" letter-spacing="1">DELTA LAKE</text>
+<rect x="748" y="304" width="258" height="342" rx="16" fill="url(#bronze)" stroke="#E5A37E" stroke-width="2" />
+<rect x="767" y="321" width="103" height="28" rx="14" fill="#FFF0E7" stroke="none" stroke-width="1" />
+<text x="818.5" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#B75C27" text-anchor="middle" letter-spacing="0.5">BRONZE</text>
+<text x="767" y="377" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#7E3D20" text-anchor="start" >Opex_Bronze</text>
+<text x="767" y="406" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#845D4A" text-anchor="start" >Raw source copy</text>
+<g transform="translate(927 323)" fill="none" stroke="#C16A39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="20" cy="8" rx="14" ry="6"/><path d="M6 8v22c0 3.3 6.3 6 14 6s14-2.7 14-6V8"/><path d="M6 19c0 3.3 6.3 6 14 6s14-2.7 14-6M6 29c0 3.3 6.3 6 14 6s14-2.7 14-6"/>
+</g>
+<path d="M767 425 L987 425" fill="none" stroke="#EBCAB8" stroke-width="1" stroke-linecap="round"/>
+<circle cx="776" cy="453" r="4" fill="#C16A39" stroke="none" stroke-width="1"/>
+<text x="789" y="459" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#4F3E36" text-anchor="start" >Append-only history</text>
+<circle cx="776" cy="490" r="4" fill="#C16A39" stroke="none" stroke-width="1"/>
+<text x="789" y="496" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#4F3E36" text-anchor="start" >Shipment + reference data</text>
+<circle cx="776" cy="527" r="4" fill="#C16A39" stroke="none" stroke-width="1"/>
+<text x="789" y="533" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#4F3E36" text-anchor="start" >Source columns preserved</text>
+<circle cx="776" cy="564" r="4" fill="#C16A39" stroke="none" stroke-width="1"/>
+<text x="789" y="570" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#4F3E36" text-anchor="start" >Re-runnable ingestion</text>
+<rect x="767" y="600" width="178" height="28" rx="14" fill="#FFF5EF" stroke="none" stroke-width="1" />
+<text x="856.0" y="619" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#A95730" text-anchor="middle" letter-spacing="0.5">RAW  ·  TRACEABLE</text>
+<rect x="1032" y="304" width="284" height="342" rx="16" fill="url(#silver)" stroke="#AEB7C4" stroke-width="2" />
+<rect x="1051" y="321" width="100" height="28" rx="14" fill="#EFF2F6" stroke="none" stroke-width="1" />
+<text x="1101.0" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#637084" text-anchor="middle" letter-spacing="0.5">SILVER</text>
+<text x="1051" y="377" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#3A4658" text-anchor="start" >Opex_Silver</text>
+<text x="1051" y="406" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#687487" text-anchor="start" >Clean · validated · enriched</text>
+<g transform="translate(1260 322)" fill="none" stroke="#78869A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 4l13 5v10c0 8-5.3 13-13 17C12.3 32 7 27 7 19V9z"/><path d="M13.5 20l4.2 4.2L27 15"/>
+</g>
+<path d="M1051 425 L1297 425" fill="none" stroke="#D6DCE5" stroke-width="1" stroke-linecap="round"/>
+<circle cx="1060" cy="451" r="3.8" fill="#718096" stroke="none" stroke-width="1"/>
+<text x="1073" y="457" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#4C596B" text-anchor="start" >Deduplicate + validate</text>
+<circle cx="1060" cy="482" r="3.8" fill="#718096" stroke="none" stroke-width="1"/>
+<text x="1073" y="488" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#4C596B" text-anchor="start" >Enrich carrier, SLA, route,</text>
+<circle cx="1060" cy="513" r="3.8" fill="#718096" stroke="none" stroke-width="1"/>
+<text x="1073" y="519" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#4C596B" text-anchor="start" >customer + monthly fuel</text>
+<circle cx="1060" cy="544" r="3.8" fill="#718096" stroke="none" stroke-width="1"/>
+<text x="1073" y="550" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#4C596B" text-anchor="start" >Invalid rows → quarantine</text>
+<circle cx="1060" cy="575" r="3.8" fill="#718096" stroke="none" stroke-width="1"/>
+<text x="1073" y="581" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#4C596B" text-anchor="start" >SHA-256 customer key</text>
+<rect x="1051" y="600" width="225" height="28" rx="14" fill="#F5F7FA" stroke="none" stroke-width="1" />
+<text x="1163.5" y="619" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#58667A" text-anchor="middle" letter-spacing="0.5">VALID ROWS + REJECTION REASONS</text>
+<rect x="1342" y="304" width="258" height="342" rx="16" fill="url(#gold)" stroke="#E7BD55" stroke-width="2" />
+<rect x="1361" y="321" width="86" height="28" rx="14" fill="#FFF3CC" stroke="none" stroke-width="1" />
+<text x="1404.0" y="340" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#A37408" text-anchor="middle" letter-spacing="0.5">GOLD</text>
+<text x="1361" y="377" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="23" font-weight="800" fill="#72520A" text-anchor="start" >Opex_Gold</text>
+<text x="1361" y="406" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#806D3F" text-anchor="start" >Star schema · PII-free</text>
+<g transform="translate(1520 322)" fill="none" stroke="#C08A14" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="6" width="32" height="28" rx="3"/><path d="M4 15h32M4 24h32M15 6v28M26 6v28"/>
+</g>
+<path d="M1361 425 L1581 425" fill="none" stroke="#EBD99C" stroke-width="1" stroke-linecap="round"/>
+<circle cx="1370" cy="453" r="3.8" fill="#C08A14" stroke="none" stroke-width="1"/>
+<text x="1383" y="459" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#51462A" text-anchor="start" >fact_shipments</text>
+<circle cx="1370" cy="484" r="3.8" fill="#C08A14" stroke="none" stroke-width="1"/>
+<text x="1383" y="490" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#51462A" text-anchor="start" >dim_carrier · dim_customer</text>
+<circle cx="1370" cy="515" r="3.8" fill="#C08A14" stroke="none" stroke-width="1"/>
+<text x="1383" y="521" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#51462A" text-anchor="start" >dim_route · dim_date</text>
+<circle cx="1370" cy="546" r="3.8" fill="#C08A14" stroke="none" stroke-width="1"/>
+<text x="1383" y="552" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#51462A" text-anchor="start" >Route + lane combined</text>
+<circle cx="1370" cy="577" r="3.8" fill="#C08A14" stroke="none" stroke-width="1"/>
+<text x="1383" y="583" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#51462A" text-anchor="start" >Keys integrity checked</text>
+<rect x="1361" y="600" width="204" height="28" rx="14" fill="#FFF8E5" stroke="none" stroke-width="1" />
+<text x="1463.0" y="619" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#9A720D" text-anchor="middle" letter-spacing="0.5">READY FOR ANALYTICS</text>
+<path d="M1010 476 L1024 476" fill="none" stroke="#3159C9" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M1320 476 L1334 476" fill="none" stroke="#3159C9" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<g transform="translate(1674 267)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="6" y="4" width="28" height="32" rx="3"/><path d="M12 28v-8h4v8M20 28V14h4v14M28 28v-6h3v6M12 10h16"/>
+</g>
+<text x="1725" y="287" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="1">NEXT PHASE</text>
+<rect x="1674" y="319" width="240" height="125" rx="14" fill="#FAFBFF" stroke="#9EAFE7" stroke-width="1.5" stroke-dasharray="7 5"/>
+<g transform="translate(1690 336)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="4" y="6" width="32" height="28" rx="3"/><path d="M4 15h32M4 24h32M15 6v28M26 6v28"/>
+</g>
+<text x="1741" y="355" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#24324A" text-anchor="start" >Semantic model</text>
+<text x="1741" y="382" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >Direct Lake · DAX</text>
+<text x="1690" y="421" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Gold tables + shared dimensions</text>
+<rect x="1674" y="460" width="240" height="128" rx="14" fill="#FAFBFF" stroke="#9EAFE7" stroke-width="1.5" stroke-dasharray="7 5"/>
+<g transform="translate(1690 477)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 34h29M9 29V19h6v10M19 29V11h6v18M29 29V5h6v24"/>
+</g>
+<text x="1741" y="496" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#24324A" text-anchor="start" >Power BI report</text>
+<text x="1741" y="523" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Carrier · lane · daily delivery</text>
+<text x="1690" y="561" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Regional row-level security</text>
+<rect x="1690" y="610" width="140" height="28" rx="14" fill="#EEF3FF" stroke="none" stroke-width="1" />
+<text x="1760.0" y="629" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#3159C9" text-anchor="middle" letter-spacing="0.5">PLANNED</text>
+<rect x="64" y="700" width="1872" height="124" rx="17" fill="#F8FAFD" stroke="#D8E0EE" stroke-width="1.5" />
+<g transform="translate(87 728)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="20" cy="8" rx="14" ry="6"/><path d="M6 8v22c0 3.3 6.3 6 14 6s14-2.7 14-6V8"/><path d="M6 19c0 3.3 6.3 6 14 6s14-2.7 14-6M6 29c0 3.3 6.3 6 14 6s14-2.7 14-6"/>
+</g>
+<text x="139" y="739" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.7">MICROSOFT FABRIC LAKEHOUSE</text>
+<text x="139" y="770" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >Delta tables across Bronze · Silver · Gold</text>
+<path d="M570 721 L570 804" fill="none" stroke="#E2E7F0" stroke-width="1" stroke-linecap="round"/>
+<path d="M915 721 L915 804" fill="none" stroke="#E2E7F0" stroke-width="1" stroke-linecap="round"/>
+<path d="M1260 721 L1260 804" fill="none" stroke="#E2E7F0" stroke-width="1" stroke-linecap="round"/>
+<path d="M1599 721 L1599 804" fill="none" stroke="#E2E7F0" stroke-width="1" stroke-linecap="round"/>
+<g transform="translate(601 728)" fill="none" stroke="#6B56B3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="5" y="4" width="30" height="12" rx="3"/><rect x="5" y="24" width="30" height="12" rx="3"/><path d="M11 10h.1M16 10h.1M11 30h.1M16 30h.1M23 10h7M23 30h7M20 16v8"/>
+</g>
+<text x="651" y="744" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#33425A" text-anchor="start" >SQL analytics endpoint</text>
+<text x="651" y="770" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#758198" text-anchor="start" >ERP-style source reads</text>
+<g transform="translate(946 728)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="8" cy="8" r="4"/><circle cx="32" cy="8" r="4"/><circle cx="20" cy="32" r="4"/><path d="M12 8h16M8 12v8c0 4 3 6 7 6h1M32 12v8c0 4-3 6-7 6h-1M20 28V18"/>
+</g>
+<text x="995" y="744" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#33425A" text-anchor="start" >Data Factory pipelines</text>
+<text x="995" y="770" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#758198" text-anchor="start" >Lookup · ForEach · Copy</text>
+<g transform="translate(1291 728)" fill="none" stroke="#C16A39" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 3l3.8 11.2L35 18l-11.2 3.8L20 33l-3.8-11.2L5 18l11.2-3.8z"/><path d="M32 28l1.5 4.5L38 34l-4.5 1.5L32 40l-1.5-4.5L26 34l4.5-1.5z"/>
+</g>
+<text x="1340" y="744" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#33425A" text-anchor="start" >Notebook processing</text>
+<text x="1340" y="770" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#758198" text-anchor="start" >PySpark + Spark SQL</text>
+<g transform="translate(1630 728)" fill="none" stroke="#1B8054" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="20" cy="20" r="15"/><path d="M20 11v10l7 4"/>
+</g>
+<text x="1680" y="744" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#33425A" text-anchor="start" >Daily refresh target</text>
+<text x="1680" y="770" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#758198" text-anchor="start" >Complete by 07:00 AM</text>
+<rect x="64" y="850" width="590" height="174" rx="16" fill="#FFFFFF" stroke="#E1E6EF" stroke-width="1.5" />
+<g transform="translate(86 872)" fill="none" stroke="#1B8054" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="20" cy="20" r="15"/><path d="M12.5 20l5 5 10-11"/>
+</g>
+<text x="138" y="889" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.4">DATA QUALITY &amp; RECONCILIATION</text>
+<text x="88" y="933" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#3E4B61" text-anchor="start" >Valid + quarantined = de-duplicated total</text>
+<text x="88" y="959" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#69758A" text-anchor="start" >No silent drops · rejection reasons retained</text>
+<rect x="88" y="978" width="209" height="28" rx="14" fill="#EAF7F0" stroke="none" stroke-width="1" />
+<text x="192.5" y="997" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#1B8054" text-anchor="middle" letter-spacing="0.5">7 GOLD KEY CHECKS PASSED</text>
+<rect x="674" y="850" width="590" height="174" rx="16" fill="#FFFFFF" stroke="#E1E6EF" stroke-width="1.5" />
+<g transform="translate(696 872)" fill="none" stroke="#7250B8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<rect x="7" y="17" width="26" height="20" rx="4"/><path d="M12 17v-6a8 8 0 0 1 16 0v6M20 24v6"/>
+</g>
+<text x="748" y="889" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.4">PRIVACY &amp; LINEAGE</text>
+<text x="698" y="933" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#3E4B61" text-anchor="start" >Customer ID → SHA-256 CustomerKey</text>
+<text x="698" y="959" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#69758A" text-anchor="start" >No personal IDs in Gold or reports</text>
+<text x="698" y="987" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#69758A" text-anchor="start" >IngestionDate · SourceFile · PipelineRunID</text>
+<rect x="1284" y="850" width="652" height="174" rx="16" fill="#FFFFFF" stroke="#E1E6EF" stroke-width="1.5" />
+<g transform="translate(1306 872)" fill="none" stroke="#3159C9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="9" cy="30" r="4"/><circle cx="31" cy="10" r="4"/><path d="M13 30h5c4 0 5-2 5-6V17c0-4 2-7 8-7"/><path d="M25 14l6-4 4 6"/>
+</g>
+<text x="1358" y="889" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.4">ORCHESTRATION &amp; OPERATIONS</text>
+<text x="1308" y="933" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#3E4B61" text-anchor="start" >Master sequence: batch → references → incremental</text>
+<text x="1308" y="959" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#3E4B61" text-anchor="start" >→ Silver / Gold notebook</text>
+<rect x="1308" y="978" width="188" height="28" rx="14" fill="#FFF5E7" stroke="none" stroke-width="1" />
+<text x="1402.0" y="997" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#A75B12" text-anchor="middle" letter-spacing="0.5">DAILY SCHEDULING · NEXT</text>
+<rect x="64" y="1048" width="1872" height="133" rx="16" fill="#F5F8FF" stroke="#DCE5F8" stroke-width="1.5" />
+<text x="88" y="1078" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#3159C9" text-anchor="start" letter-spacing="1">LATEST VERIFIED RUN SNAPSHOT</text>
+<text x="88" y="1131" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="29" font-weight="800" fill="#24324A" text-anchor="start" >5,653</text>
+<text x="88" y="1157" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >Bronze raw shipments</text>
+<path d="M487 1090 L487 1162" fill="none" stroke="#D9E1F1" stroke-width="1" stroke-linecap="round"/>
+<text x="531" y="1131" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="29" font-weight="800" fill="#24324A" text-anchor="start" >5,358</text>
+<text x="531" y="1157" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >Silver trusted shipments</text>
+<text x="812" y="1131" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="800" fill="#B75C27" text-anchor="start" >+ 295</text>
+<text x="812" y="1157" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >quarantined with reason</text>
+<path d="M1161 1090 L1161 1162" fill="none" stroke="#D9E1F1" stroke-width="1" stroke-linecap="round"/>
+<text x="1205" y="1131" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="29" font-weight="800" fill="#24324A" text-anchor="start" >5,358</text>
+<text x="1205" y="1157" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#657188" text-anchor="start" >Gold fact_shipments</text>
+<text x="1500" y="1110" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#1B8054" text-anchor="start" letter-spacing="0.7">NO DATA LOSS</text>
+<text x="1500" y="1140" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#3E4B61" text-anchor="start" >5,358 valid + 295 quarantined = 5,653 raw</text>
+<text x="1500" y="1161" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#657188" text-anchor="start" >Row count preserved through enrichment</text>
+<rect x="64" y="1205" width="1872" height="100" rx="16" fill="#FFFFFF" stroke="#E1E6EF" stroke-width="1.5" />
+<text x="88" y="1237" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="800" fill="#24324A" text-anchor="start" letter-spacing="0.8">PROJECT STATUS</text>
+<rect x="88" y="1253" width="190" height="28" rx="14" fill="#EAF7F0" stroke="none" stroke-width="1" />
+<text x="183.0" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#1B8054" text-anchor="middle" letter-spacing="0.5">DELIVERED: DATA ENGINEERING</text>
+<circle cx="305" cy="1267" r="9" fill="#1B8054" stroke="none" stroke-width="1"/>
+<text x="322" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Batch + incremental</text>
+<circle cx="526" cy="1267" r="9" fill="#1B8054" stroke="none" stroke-width="1"/>
+<text x="543" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Reference + fuel loads</text>
+<circle cx="775" cy="1267" r="9" fill="#1B8054" stroke="none" stroke-width="1"/>
+<text x="792" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Silver + quarantine</text>
+<circle cx="1002" cy="1267" r="9" fill="#1B8054" stroke="none" stroke-width="1"/>
+<text x="1019" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Gold star schema</text>
+<path d="M1252 1220 L1252 1290" fill="none" stroke="#E2E7F0" stroke-width="1" stroke-linecap="round"/>
+<rect x="1280" y="1253" width="112" height="28" rx="14" fill="#EEF3FF" stroke="none" stroke-width="1" />
+<text x="1336.0" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#3159C9" text-anchor="middle" letter-spacing="0.5">NEXT</text>
+<text x="1406" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Schedule pipeline</text>
+<text x="1553" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Semantic model</text>
+<text x="1685" y="1272" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#445269" text-anchor="start" >Power BI report</text>
+<path d="M1775 1331 L1810 1331" fill="none" stroke="#3159C9" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1820" y="1335" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="500" fill="#778398" text-anchor="start" >live data flow</text>
+<path d="M64 1331 L99 1331" fill="none" stroke="#7B8DA9" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="109" y="1335" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="500" fill="#778398" text-anchor="start" >dashed = planned / next phase</text>
+<text x="1000" y="1335" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#A1AABB" text-anchor="middle" letter-spacing="1.2">OPEX LOGISTICS  ·  UNIFIED FREIGHT INTELLIGENCE</text>
+</svg>
