@@ -214,15 +214,16 @@ Both append into `Opex_Bronze`.
  
 Notebook: [`NB_Bronze_to_Silver_to_Gold_Freight`](notebooks/NB_Bronze_to_Silver_to_Gold_Freight.ipynb), Part 1.
  
-| Step                           | What happens                                                                                                                 |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
-| **Prepare reference tables**   | Keep the needed columns, clean stray characters, remove duplicate keys, rename clashing columns (`region` → `route_region`). |
-| **Remove duplicate shipments** | One row per `shipment_id`.                                                                                                   |
-| **Validate**                   | Rules split shipments into *valid* and *quarantine* (see [Data quality](#data-quality-and-data-protection)).                 |
-| **Calculate**                  | `IsOnTime`: delivered on or before the estimated date. It is empty for shipments not yet delivered.                          |
-| **Enrich**                     | Left-join carriers + SLA, routes, lanes, customers and the month's fuel prices.                                              |
-| **Check the joins**            | No duplicate columns, row count unchanged, unmatched keys counted.                                                           |
-| **Save**                       | `silver_freight_transactions` (one row per valid shipment) and `quarantine_shipments`.                                       |
+| Step                           | What happens                                                                                                                                                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Prepare reference tables**   | Keep the needed columns, clean stray characters, remove duplicate keys, rename clashing columns (`region` → `route_region`).                                                                      |
+| **Remove duplicate shipments** | One row per `shipment_id`.                                                                                                                                                                        |
+| **Validate**                   | Rules split shipments into *valid* and *quarantine* (see [Data quality](#data-quality-and-data-protection)).                                                                                      |
+| **Calculate**                  | `IsOnTime`: for `Delivered` shipments only, was it delivered on or before the estimated date? Returned, lost, cancelled and in-transit shipments are left empty, so they do not affect on-time %. |
+| **Enrich**                     | Left-join carriers + SLA, routes, lanes, customers and the month's fuel prices.                                                                                                                   |
+| **Check the joins**            | No duplicate columns and row count unchanged. Any unmatched carrier, route, lane, customer or fuel month **stops the run**.                                                                       |
+| **Apply fuel surcharge rule**  | The surcharge applies only to the transport modes listed in `applied_to_modes` (Road and Rail). Air shipments get 0.                                                                              |
+| **Save**                       | `silver_freight_transactions` (one row per valid shipment) and `quarantine_shipments`.                                                                                                            |
  
 Every Silver row records **when** it was processed, **from where**, and **by which run** (`IngestionDate`, `SourceFile`, `PipelineRunID`).
  
@@ -250,9 +251,10 @@ Notebook: same file, Part 2.
 | `dim_route`      | Dimension | route (merged with its lane) |
 | `dim_date`       | Dimension | calendar day                 |
  
+- **Carrier, customer and route dimensions come from the reference tables**, not from Silver. This keeps every master record and makes the integrity checks a real comparison with the fact table.
 - **One shared date table** serves all three dates in the fact table. The fact table carries three date keys (`ShipDateKey`, `EstimatedDeliveryKey`, `ActualDeliveryKey`, written like `20240317`) that match `dim_date[DateKey]`.
 - **Route and lane are merged**, because each route has exactly one lane.
-- The notebook ends with **integrity checks** (every key in the fact table exists in its dimension) and a sample query: on-time % and revenue by carrier.
+- The notebook ends with **integrity checks** (every key in the fact table exists in its dimension) and a sample query: on-time % by carrier, with total revenue (all valid shipments) shown separately from the revenue behind the on-time figure.
  
 ---
  
@@ -272,8 +274,10 @@ Rows that fail a rule go to `Opex_Silver.quarantine_shipments` **with the reason
 The notebook checks that **valid rows + quarantined rows = de-duplicated rows**, so nothing disappears.
  
 ### Data protection
-`customer_id` is replaced by a SHA-256 `CustomerKey`. Reports can still analyse per customer, but the real ID never reaches Silver or Gold.
- 
+- `customer_id` is replaced by a SHA-256 `CustomerKey` in Silver, Gold **and the quarantine table**. Reports can still analyse per customer without seeing the real ID.
+- The notebook supports a **secret salt** from Azure Key Vault: set `KEY_VAULT_URL` in Step 1. It is empty by default, and keys are then **unsalted**, so someone who knows the ID format could guess them.
+- Bronze keeps the raw IDs, so access to it should be restricted.
+
 ---
 
 ## Results of the run
@@ -287,7 +291,7 @@ Numbers from the full notebook run on the real data:
 | Raw shipments in Bronze    | 5,653     | 5,000 from batch loading, the rest from incremental loading |
 | Duplicates removed         | 0         | every `shipment_id` was already unique                      |
 | **Valid, saved to Silver** | **5,358** | 94.8% of the raw rows                                       |
-| **Quarantined**            | **295**   | 5.2%, each with its rejection reason                        |
+| **Quarantined**            | **295**   | 5.2%, all voided shipments (`VOID_SHIPMENT`)                |
  
 Valid + quarantine = 5,358 + 295 = 5,653, so **no row was lost**. The joins did not change the row count (5,358 before and after), and there are no duplicate column names. `silver_freight_transactions` has **48 columns** and one row per `shipment_id`.
  
@@ -327,6 +331,8 @@ Run in this order, with `Opex_Logistics_Lakehouse` as the default Lakehouse:
 | 4   | `Pipeline_for_Fuel_Charges`           | Load the fuel price files                             |
 | 5   | `PL_Master_IncrementalLoad`           | Load new shipments (repeat whenever new data arrives) |
 | 6   | `NB_Bronze_to_Silver_to_Gold_Freight` | Build Silver, quarantine and all Gold tables          |
+
+**Optional, before step 6:** store a secret named `customer-salt` in Azure Key Vault and set `KEY_VAULT_URL` in Step 1 of the notebook. Keep the same salt between runs, or every `CustomerKey` changes.
  
 > **Important:** every load **appends**. If you run a pipeline a second time, clear its Bronze table first, or you will load duplicates.
  
@@ -338,8 +344,9 @@ The data engineering work is done. The remaining phases are:
  
 **Semantic model** (Fabric, on the Gold tables)
 - **Relationships:** the fact table joins to each dimension, one-to-many, on keys rather than names.
-- **DAX measures:** on-time delivery %, revenue, fuel surcharge.
-- **Direct Lake:** the model reads the Gold tables directly, with PII already masked.
+- **DAX measures:** on-time delivery %, revenue, fuel surcharge (average the rate over Road and Rail only, because Air is 0).
+- **Date relationships:** one active and two inactive relationships to `dim_date`, switched with `USERELATIONSHIP`.
+- **Direct Lake:** the model reads the Gold tables directly, with customer IDs already pseudonymised.
 - **Row-level security:** for example, a regional manager sees only their region.
  
 **Power BI report**
@@ -354,8 +361,8 @@ The data engineering work is done. The remaining phases are:
 - [x] Silver layer with data-quality rules and quarantine
 - [x] Gold layer, star schema
 - [ ] Schedule the master pipeline to run daily
+- [ ] Enable the Key Vault salt and `VACUUM` old table versions that hold raw IDs
 - [ ] Semantic model
 - [ ] Power BI report
  
 ---
- 
