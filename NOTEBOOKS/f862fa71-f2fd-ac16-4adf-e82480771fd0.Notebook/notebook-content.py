@@ -113,6 +113,10 @@ BRONZE = "Opex_Bronze"   # raw data
 SILVER = "Opex_Silver"   # cleaned and enriched data
 GOLD   = "Opex_Gold"     # star schema for reporting
 
+# ── Secret salt for customer keys (see Step 3.4) ────────────────────────────
+KEY_VAULT_URL = ""               # e.g. "https://<your-vault>.vault.azure.net/"
+SALT_SECRET   = "customer-salt"  # name of the secret inside that vault
+
 # ── Run identifier (lineage) ─────────────────────────────────────────────────
 PIPELINE_RUN = str(uuid.uuid4())
 
@@ -152,7 +156,7 @@ raw_rows = df_ship_raw.count()
 print("Raw shipment rows:", raw_rows)
 
 df_ship_raw.printSchema()     # note the () — without them Python prints the method, not the schema
-display(df_ship_raw)
+display(df_ship_raw.drop("customer_id"))     # keep raw IDs out of saved outputs
 
 # METADATA ********************
 
@@ -266,14 +270,29 @@ print("Carrier rows:", df_car_full.count())
 # We handle this by **pseudonymisation**: `customer_id` is turned into `CustomerKey` with SHA-256. Analysts can still count, group and join per customer, but the real ID is not visible in Silver or Gold. The raw `customer_id` is kept *only inside this notebook* to join onto shipments in Step 6, and is dropped from the final table in Step 7.
 # 
 # The other option would be to drop the identifier completely. We keep a key because the business needs to analyse *per customer*.
+# 
+# The ID is combined with a **secret salt** from Azure Key Vault before hashing, because IDs such as `CUST0001` are easy to guess. Set `KEY_VAULT_URL` in Step 1 to switch this on. Changing the salt changes every `CustomerKey`, so rebuild Silver and Gold together.
 
 # CELL ********************
 
 df_cust_raw = spark.table(f"{BRONZE}.customers")
 
+# The salt is read at run time, so it is never stored in the notebook or in Git
+if KEY_VAULT_URL:
+    salt = notebookutils.credentials.getSecret(KEY_VAULT_URL, SALT_SECRET)
+else:
+    salt = ""
+    print("WARNING: KEY_VAULT_URL is empty, so customer keys are UNSALTED and can be guessed.")
+
+
+def customer_key():
+    # SHA-256 of secret salt + customer_id (a missing ID stays NULL)
+    return f.sha2(f.concat(f.lit(salt), f.col("customer_id").cast("string")), 256)
+
+
 df_cust = (df_cust_raw
     .select(
-        f.sha2(f.col("customer_id").cast("string"), 256).alias("CustomerKey"),   # masked key for reporting
+        customer_key().alias("CustomerKey"),            # masked key for reporting
         "customer_id",                                  # kept temporarily for the join, dropped in Step 7
         "sector",
         "account_tier",
@@ -283,7 +302,7 @@ df_cust = (df_cust_raw
     )
     .dropDuplicates(["customer_id"]))
 
-display(df_cust)
+display(df_cust.drop("customer_id"))
 
 # METADATA ********************
 
@@ -314,6 +333,7 @@ df_fuel = (df_fuel_raw
         f.to_date("period_month").alias("fuel_month"),   # first day of the month, as a date
         "fuel_surcharge_pct",
         "diesel_price_usd",                              # spelling matches the source column
+        "applied_to_modes",                              # which transport modes pay the surcharge
     )
     .dropDuplicates(["fuel_month"]))
 
@@ -430,7 +450,7 @@ reason = (
      # no .otherwise(): a row that breaks no rule is left as NULL = valid
 )
 
-# cache() freezes the result of the de-duplication so that every count below is based on the same rows
+# cache() avoids recomputing the de-duplication for every count below
 df_checked = df_ship.withColumn("RejectionReason", reason).cache()
 
 # Summary: how many rows passed or failed each rule?
@@ -449,7 +469,7 @@ display(df_checked
 # MARKDOWN ********************
 
 # ### 4.3 Split into valid and quarantine
-# The quarantine rows keep **all their original columns** so someone can investigate them, plus the rejection reason, the time of rejection and the pipeline run ID.
+# The quarantine rows keep **their original columns** (with `customer_id` replaced by `CustomerKey`) so someone can investigate them, plus the rejection reason, the time of rejection and the pipeline run ID.
 
 # CELL ********************
 
@@ -461,6 +481,8 @@ df_valid = (df_checked
 # Rejected shipments go to quarantine, with the reason and lineage columns
 df_quarantine = (df_checked
     .filter(f.col("RejectionReason").isNotNull())
+    .withColumn("CustomerKey", customer_key())           # keep a key for investigation ...
+    .drop("customer_id")                                 # ... but not the raw ID
     .withColumn("QuarantinedAt", f.current_timestamp())
     .withColumn("PipelineRunID", f.lit(PIPELINE_RUN)))
 
@@ -493,23 +515,26 @@ print("Reconciliation OK: valid + quarantine = de-duplicated rows")
 # | `actual_delivery` | The day the customer actually received the goods | 21-10-2026 |
 # 
 # ### The rule
-# **On time = `actual_delivery` is on or before `estimated_delivery`.**
+# **On time = a `Delivered` shipment whose `actual_delivery` is on or before `estimated_delivery`.**
 # In the example above the shipment arrived one day late, so `IsOnTime = false`.
 # 
-# | `actual_delivery` | `IsOnTime` |
+# | Shipment | `IsOnTime` |
 # |---|---|
-# | empty (not delivered yet: In Transit, Lost, Cancelled) | `NULL`: we cannot judge yet |
-# | on or before the estimate | `true` |
-# | after the estimate | `false` |
+# | status is not `Delivered` (Returned, In Transit, Lost, Cancelled ...) | `NULL`: not part of this KPI |
+# | `Delivered` with a missing date | `NULL`: we cannot judge |
+# | `Delivered` on or before the estimate | `true` |
+# | `Delivered` after the estimate | `false` |
 # 
-# We leave undelivered shipments as `NULL` instead of `false`, so they do not unfairly lower a carrier's on-time percentage.
+# `NULL` rows do not count for or against a carrier's on-time percentage.
+
 
 # CELL ********************
 
 df_valid = df_valid.withColumn(
     "IsOnTime",
-    f.when(f.col("actual_delivery").isNull(), f.lit(None).cast("boolean"))    # not delivered -> unknown
-     .otherwise(f.col("actual_delivery") <= f.col("estimated_delivery")))     # delivered -> true / false
+    # only successful deliveries are judged; Returned, Lost, Cancelled, In Transit etc. stay NULL
+    f.when(f.col("shipment_status") == "Delivered",
+           f.col("actual_delivery") <= f.col("estimated_delivery")))
 
 # Quick look: status and dates next to the result
 df_valid.select("shipment_status", "estimated_delivery", "actual_delivery", "IsOnTime").show(10)
@@ -580,14 +605,46 @@ silver_rows = df_silver.count()
 print(f"Rows before joins: {valid_rows} | after joins: {silver_rows}")
 assert silver_rows == valid_rows, "Join changed the row count: a reference table has duplicate keys!"
 
-# 3) Unmatched keys: count NULLs in one column from each joined table (0 is the goal)
-display(df_silver.select(
-    f.sum(f.col("carrier_name").isNull().cast("int")).alias("no_carrier_match"),
-    f.sum(f.col("origin_city").isNull().cast("int")).alias("no_route_match"),
-    f.sum(f.col("lane_id").isNull().cast("int")).alias("no_lane_match"),
-    f.sum(f.col("CustomerKey").isNull().cast("int")).alias("no_customer_match"),
-    f.sum(f.col("fuel_surcharge_pct").isNull().cast("int")).alias("no_fuel_match"),
-))
+# 3) Unmatched keys: stop the run if any shipment failed to find its reference row
+check_cols = ["carrier_name", "origin_city", "lane_id", "CustomerKey", "fuel_surcharge_pct"]
+missing = df_silver.select(
+    [f.sum(f.col(c).isNull().cast("int")).alias(c) for c in check_cols]
+).first().asDict()
+print("Unmatched rows per check:", missing)
+assert not any(missing.values()), f"Unmatched reference keys: {missing}"
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ### 6.2 Apply the fuel surcharge only to covered modes
+# 
+# `applied_to_modes` lists the transport modes that pay the surcharge. Shipments of other modes get a surcharge of 0. **Check the printed values against the business rule** before relying on this.
+
+# CELL ********************
+
+# Show the values first, so the matching rule can be confirmed against the data
+df_silver.select("applied_to_modes").distinct().show(truncate=False)
+df_silver.select("transport_mode").distinct().show()
+
+modes = f.lower(f.col("applied_to_modes"))
+applies = (f.col("applied_to_modes").isNull()                      # no restriction recorded
+           | modes.rlike(r"\ball\b")                                # applies to all modes
+           | f.expr("instr(lower(applied_to_modes), lower(transport_mode)) > 0"))
+
+# Stop if nothing matches at all: that means the text format is not what this rule expects
+assert df_silver.filter(f.col("applied_to_modes").isNotNull() & applies).limit(1).count() == 1 \
+    or df_silver.filter(f.col("applied_to_modes").isNotNull()).limit(1).count() == 0, \
+    "No shipment matches applied_to_modes: check the values printed above"
+
+df_silver = df_silver.withColumn(
+    "fuel_surcharge_pct",
+    f.when(applies, f.col("fuel_surcharge_pct")).otherwise(f.lit(0.0)))
 
 # METADATA ********************
 
@@ -671,7 +728,7 @@ display(df_silver_final)
     .saveAsTable(f"{SILVER}.silver_freight_transactions"))
 
 # ── Quarantine: rejected shipments with the reason ──
-# Note: this table keeps the raw source columns for investigation, so restrict who can read it.
+# Raw customer IDs are removed (Step 4.3). Still restrict access: these are rejected, unverified rows.
 (df_quarantine.write
     .format("delta")
     .mode("overwrite")
@@ -789,7 +846,7 @@ def save_gold(df, table_name):
 
 # ## Step 11 · Build the dimension tables
 # 
-# Each dimension takes only its own columns from Silver and keeps **one row per key**.
+# Carrier, customer and route dimensions are built from the **reference tables** prepared in Step 3, one row per key. Building them independently of the fact table makes the orphan checks in Step 13 meaningful. Run the whole notebook, because these cells reuse the Step 3 DataFrames.
 
 # MARKDOWN ********************
 
@@ -798,11 +855,10 @@ def save_gold(df, table_name):
 
 # CELL ********************
 
-dim_carrier = (df_silver
+dim_carrier = (df_car_full
     .select("carrier_id", "carrier_name", "carrier_tier", "transport_mode",
             "primary_region", "AcquiredBy", "on_time_threshold_pct", "max_delay_days",
-            "penalty_per_breach_usd", "review_frequency")
-    .dropDuplicates(["carrier_id"]))
+            "penalty_per_breach_usd", "review_frequency"))
 
 save_gold(dim_carrier, "dim_carrier")
 
@@ -822,10 +878,9 @@ save_gold(dim_carrier, "dim_carrier")
 
 # CELL ********************
 
-dim_customer = (df_silver
+dim_customer = (df_cust
     .select("CustomerKey", "sector", "account_tier", "credit_limit",
-            "customer_city", "customer_state")
-    .dropDuplicates(["CustomerKey"]))
+            "customer_city", "customer_state"))
 
 save_gold(dim_customer, "dim_customer")
 
@@ -843,12 +898,12 @@ save_gold(dim_customer, "dim_customer")
 
 # CELL ********************
 
-dim_route = (df_silver
+dim_route = (df_route
+    .join(df_lane, on="route_id", how="left")
     .select("route_id", "origin_city", "destination_city", "distance_miles",
             "estimated_transit_days", "lane_type", "route_region",
             "lane_id", "lane_code", "lane_name", "region", "sub_region",
-            "lane_tier", "avg_freight_rate")
-    .dropDuplicates(["route_id"]))
+            "lane_tier", "avg_freight_rate"))
 
 save_gold(dim_route, "dim_route")
 
@@ -862,7 +917,7 @@ save_gold(dim_route, "dim_route")
 # MARKDOWN ********************
 
 # ### 11.4 `dim_date`
-# A calendar table with **one row for every day** from the first shipment to the last date that appears in the data. It lets reports group by year, quarter, month or weekday without repeating those columns on millions of fact rows.
+# A calendar table with **one row for every day** from the first shipment to the last date that appears in the data. It lets reports group by year, quarter, month or weekday without repeating those columns on every fact row.
 # 
 # The end of the range is the latest of *shipment*, *estimated delivery* and *actual delivery*, so that no date in the fact table can fall outside the calendar.
 # 
@@ -996,7 +1051,7 @@ for name, value in checks.items():
 # MARKDOWN ********************
 
 # ### 13.2 Sample business query
-# The proof that the model works: **on-time performance and revenue by carrier**, using one join from the fact table to one dimension. Only delivered shipments (`IsOnTime IS NOT NULL`) are counted.
+# The proof that the model works: **on-time performance and revenue by carrier**, using one join from the fact table to one dimension. On-time % uses `Delivered` shipments only; `total_revenue` covers **all** valid shipments, and `evaluated_revenue` only those behind the on-time figure.
 
 # CELL ********************
 
@@ -1004,12 +1059,12 @@ display(spark.sql(f'''
     SELECT  c.carrier_name,
             c.transport_mode,
             c.on_time_threshold_pct                                    AS sla_target_pct,
-            COUNT(*)                                                   AS delivered_shipments,
-            ROUND(100 * AVG(CASE WHEN s.IsOnTime THEN 1.0 ELSE 0.0 END), 1) AS on_time_pct,
-            ROUND(SUM(s.freight_revenue), 2)                           AS total_revenue
+            COUNT(s.IsOnTime)                                          AS evaluated_shipments,
+            ROUND(100 * AVG(CAST(s.IsOnTime AS INT)), 1)               AS on_time_pct,
+            ROUND(SUM(s.freight_revenue), 2)                           AS total_revenue,
+            ROUND(SUM(CASE WHEN s.IsOnTime IS NOT NULL THEN s.freight_revenue END), 2) AS evaluated_revenue
     FROM    {GOLD}.fact_shipments s
     JOIN    {GOLD}.dim_carrier    c ON s.carrier_id = c.carrier_id
-    WHERE   s.IsOnTime IS NOT NULL
     GROUP BY c.carrier_name, c.transport_mode, c.on_time_threshold_pct
     ORDER BY total_revenue DESC
     LIMIT 10
@@ -1042,8 +1097,8 @@ display(spark.table(f"{GOLD}.fact_shipments").limit(1000))
 # 
 # | Topic | Today | Suggested improvement |
 # |---|---|---|
-# | **Fuel surcharge by mode** | The surcharge for a month is applied to *every* shipment. The source column `applied_to_modes` suggests it covers only some modes (e.g. Road and Rail). | Confirm the business rule, then join on mode as well, or set the surcharge to 0 for modes it does not cover. |
-# | **Customer key** | `sha2(customer_id)` is not reversible directly, but IDs like `CUST0001` are easy to guess and hash. | Add a secret salt kept in Key Vault, or use a surrogate integer key. |
+# | **Fuel surcharge by mode** | Applied only to modes found in `applied_to_modes` (Step 6.2). | Confirm the rule with the data owner. |
+# | **Customer key** | Salted SHA-256 when `KEY_VAULT_URL` is set. Older Delta versions may still hold raw IDs. | Configure Key Vault and `VACUUM` old versions once the retention period allows. |
 # | **Duplicate shipments** | One arbitrary copy is kept. | If duplicates can differ, keep the newest using `row_number()` ordered by the ingestion timestamp. |
 # | **Rejection reason** | Only the *first* failed rule is recorded. | List every failed rule per row with `concat_ws`. |
 # | **Anomaly rules** | The rules check nulls, signs and date order. | Add range checks: unusually large weights, rates far from `avg_freight_rate`, delivery gaps far beyond `estimated_transit_days`. |
